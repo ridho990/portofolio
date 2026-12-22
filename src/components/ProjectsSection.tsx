@@ -170,7 +170,7 @@ export function ProjectsSection() {
                       <span>{copy.categories[category]}</span>
                       <span
                         className={`font-secondary text-[11px] leading-none tabular-nums ${
-                          isActive ? "opacity-85" : "text-ink-muted"
+                          isActive ? "text-white" : "text-ink-muted"
                         }`}
                       >
                         {categoryCounts[category]}
@@ -267,11 +267,12 @@ export function ProjectsSection() {
                         </a>
                       ) : (
                         <span
+                          role="img"
                           title={copy.confidentialLabel}
                           aria-label={copy.confidentialLabel}
                           className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-950/70 text-white/90 shadow-sm backdrop-blur-md"
                         >
-                          <Lock className="h-3 w-3" />
+                          <Lock className="h-3 w-3" aria-hidden="true" />
                         </span>
                       )}
                     </div>

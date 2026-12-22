@@ -122,7 +122,7 @@ export function Navbar() {
   return (
     <header
       id="navbar"
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full ${
         scrolled
           ? "bg-canvas/88 backdrop-blur-md border-b editorial-hairline shadow-[0_6px_24px_-14px_rgba(37,99,235,0.18)]"
           : "bg-canvas/75 backdrop-blur-sm border-b border-transparent"
