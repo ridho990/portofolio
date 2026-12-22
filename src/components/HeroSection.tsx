@@ -110,6 +110,7 @@ export function HeroSection() {
                 alt={`Portrait of ${PROFILE.name}`}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 640px) 240px, (max-width: 1024px) 290px, 325px"
                 className="object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,23,42,0.16)] transition-transform duration-700 ease-out origin-bottom group-hover:scale-[1.03]"
               />

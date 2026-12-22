@@ -221,6 +221,7 @@ export function TechStackSection() {
       {/* Dual-Row Seamless Animated Marquee */}
       <div className="marquee-wrapper marquee-mask space-y-4 overflow-hidden py-2">
         <div
+          role="region"
           className="animate-marquee-left"
           aria-label="Frontend and styling technologies"
         >
@@ -234,6 +235,7 @@ export function TechStackSection() {
         </div>
 
         <div
+          role="region"
           className="animate-marquee-right"
           aria-label="Design and tooling technologies"
         >

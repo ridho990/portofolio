@@ -9,9 +9,10 @@
   --bg-subtle: #e6f0ff;
   --ink-primary: #0b1324;
   --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --ink-muted: #526074;
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --accent-text: #1d4ed8;
   --accent-soft: rgba(37, 99, 235, 0.12);
   --wash-strong: #c9e2ff;
   --wash-soft: #eaf4ff;
@@ -33,6 +34,7 @@
   --ink-muted: #8ea1bd;
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
+  --accent-text: #93c5fd;
   --accent-soft: rgba(59, 130, 246, 0.18);
   --wash-strong: rgba(37, 99, 235, 0.24);
   --wash-soft: rgba(37, 99, 235, 0.09);
@@ -54,6 +56,7 @@
   --color-ink-muted: var(--ink-muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;

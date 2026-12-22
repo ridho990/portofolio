@@ -60,7 +60,7 @@ export function EducationSection() {
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent-text">
                       <Trophy className="h-3.5 w-3.5" />
                       {pickText(edu.honorsBadge, locale)}
                     </span>

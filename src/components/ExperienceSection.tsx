@@ -141,7 +141,7 @@ export function ExperienceSection() {
                     <span>{copy.categories[category]}</span>
                     <span
                       className={`font-secondary text-[11px] leading-none tabular-nums ${
-                        isActive ? "opacity-85" : "text-ink-muted"
+                        isActive ? "text-white" : "text-ink-muted"
                       }`}
                     >
                       {counts[category]}
@@ -219,7 +219,7 @@ export function ExperienceSection() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent">
+                          <span className="rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent-text">
                             {pickText(item.categoryLabel, locale)}
                           </span>
                           <span className="inline-flex items-center gap-1 font-secondary text-xs tabular-nums text-ink-muted">
