@@ -68,6 +68,8 @@ export interface EducationItem {
   honorsBadge: LocalizedText;
   period: LocalizedText;
   location: LocalizedText;
+  logo?: string;
+  logoAlt?: string;
   highlights: LocalizedText[];
 }
 
@@ -130,7 +132,7 @@ export const PROFILE: ProfileInfo = {
   resumeUrl:
     "https://drive.google.com/drive/folders/1E67BaDabCX0oZW4l4-nUFaEWZHTpftyL?usp=sharing",
   email: "fauziridho38@gmail.com",
-  avatar: "/images/foto-profile.png",
+  avatar: "/images/ridho-suit.png",
   metrics: [
     {
       value: "3.93",
@@ -491,6 +493,8 @@ export const EDUCATION: EducationItem[] = [
     },
     period: { en: "Aug 2021 — Jul 2025", id: "Agu 2021 — Jul 2025" },
     location: "Bandar Lampung, Indonesia",
+    logo: "/images/unila-logo.png",
+    logoAlt: "Logo Universitas Lampung",
     highlights: [
       {
         en: "Awarded 1st Best Graduate in the Informatics Engineering Study Program.",
