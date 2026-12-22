@@ -70,17 +70,6 @@ export interface EducationItem {
   highlights: LocalizedText[];
 }
 
-export interface RecentPost {
-  id: string;
-  title: string;
-  date: LocalizedText;
-  tags: string[];
-  description: LocalizedText;
-  image: string;
-  imageAlt: string;
-  url: string;
-}
-
 export interface ProjectItem {
   id: string;
   index: string;
@@ -185,12 +174,44 @@ export const TECH_STACK_ROW_1: TechItem[] = [
     short: "NX",
   },
   {
+    id: "nuxt",
+    name: "Nuxt",
+    category: "Frontend",
+    level: "Vue Framework",
+    color: "#00DC82",
+    short: "NU",
+  },
+  {
+    id: "vuejs",
+    name: "Vue.js",
+    category: "Frontend",
+    level: "Progressive UI",
+    color: "#4FC08D",
+    short: "VU",
+  },
+  {
     id: "react",
     name: "React",
     category: "Frontend",
     level: "Component UI",
     color: "#0EA5E9",
     short: "RE",
+  },
+  {
+    id: "react-native",
+    name: "React Native",
+    category: "Frontend",
+    level: "Mobile Apps",
+    color: "#0284C7",
+    short: "RN",
+  },
+  {
+    id: "expo",
+    name: "React Native Expo",
+    category: "Frontend",
+    level: "Mobile Platform",
+    color: "#0F172A",
+    short: "EX",
   },
   {
     id: "typescript",
@@ -209,20 +230,39 @@ export const TECH_STACK_ROW_1: TechItem[] = [
     short: "JS",
   },
   {
-    id: "tailwind",
-    name: "Tailwind CSS",
-    category: "Styling",
-    level: "Utility System",
-    color: "#0284C7",
-    short: "TW",
-  },
-  {
     id: "html5",
     name: "HTML5",
     category: "Frontend",
     level: "Semantic Web",
     color: "#EA580C",
     short: "H5",
+  },
+  {
+    id: "php",
+    name: "PHP",
+    category: "Frontend",
+    level: "Web Backend",
+    color: "#475569",
+    short: "PHP",
+  },
+];
+
+export const TECH_STACK_ROW_2: TechItem[] = [
+  {
+    id: "figma",
+    name: "Figma",
+    category: "Design",
+    level: "UI/UX Prototype",
+    color: "#E11D48",
+    short: "FG",
+  },
+  {
+    id: "tailwind",
+    name: "Tailwind CSS",
+    category: "Styling",
+    level: "Utility System",
+    color: "#0284C7",
+    short: "TW",
   },
   {
     id: "css3",
@@ -240,17 +280,6 @@ export const TECH_STACK_ROW_1: TechItem[] = [
     color: "#1D4ED8",
     short: "BS",
   },
-];
-
-export const TECH_STACK_ROW_2: TechItem[] = [
-  {
-    id: "figma",
-    name: "Figma",
-    category: "Design",
-    level: "UI/UX Prototype",
-    color: "#E11D48",
-    short: "FG",
-  },
   {
     id: "framer-motion",
     name: "Framer Motion",
@@ -260,12 +289,12 @@ export const TECH_STACK_ROW_2: TechItem[] = [
     short: "FM",
   },
   {
-    id: "php",
-    name: "PHP",
-    category: "Frontend",
-    level: "Web Backend",
-    color: "#475569",
-    short: "PHP",
+    id: "uiux",
+    name: "UI / UX Design",
+    category: "Design",
+    level: "User-Centered",
+    color: "#2563EB",
+    short: "UX",
   },
   {
     id: "nodejs",
@@ -290,14 +319,6 @@ export const TECH_STACK_ROW_2: TechItem[] = [
     level: "CI & Pages",
     color: "#0F172A",
     short: "GH",
-  },
-  {
-    id: "uiux",
-    name: "UI / UX Design",
-    category: "Design",
-    level: "User-Centered",
-    color: "#2563EB",
-    short: "UX",
   },
   {
     id: "vercel",
@@ -471,35 +492,6 @@ export const EDUCATION: EducationItem[] = [
         id: "Meraih penghargaan sebagai Peserta Terbaik dari 400 peserta dan Capstone Project Terbaik dari 100 tim pada program Studi Independen Bersertifikat.",
       },
     ],
-  },
-];
-
-export const RECENT_POSTS: RecentPost[] = [
-  {
-    id: "post-miro-cloning",
-    title: "Cloning Miro Website",
-    date: { en: "30 June 2023", id: "30 Juni 2023" },
-    tags: ["Website", "Cloning"],
-    description: {
-      en: "Cloning the miro.com website especially on the first page. This website was created for practice in creating responsive websites. Built with HTML, CSS and Bootstrap.",
-      id: "Kloning tampilan halaman utama situs miro.com. Website ini dibuat untuk melatih kemampuan membangun tata letak web yang responsif menggunakan HTML, CSS, dan Bootstrap.",
-    },
-    image: "/images/miro.png",
-    imageAlt: "Preview of Cloning Miro Website project",
-    url: "https://ridho990.github.io/miro-cloning/",
-  },
-  {
-    id: "post-ft-unila-redesign",
-    title: "Redesign Website FT Unila",
-    date: { en: "12 March 2023", id: "12 Maret 2023" },
-    tags: ["Website", "Redesign"],
-    description: {
-      en: "Project to fulfill the assignment of a web programming course. This web contains information about the Faculty of Engineering, University of Lampung. The reason I am doing a redesign is because there are some flaws in the old website that can be fixed in terms of UI and UX.",
-      id: "Proyek tugas mata kuliah pemrograman web yang memuat informasi Fakultas Teknik Universitas Lampung. Desain ulang dilakukan untuk memperbaiki kekurangan UI dan UX pada website lama.",
-    },
-    image: "/images/webft.png",
-    imageAlt: "Preview of Redesign Website FT Unila project",
-    url: "https://ridho990.github.io/ft-unila/html/index.html",
   },
 ];
 

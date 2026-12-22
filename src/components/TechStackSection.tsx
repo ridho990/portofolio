@@ -6,6 +6,7 @@ import { PenTool } from "lucide-react";
 import {
   siBootstrap,
   siCss,
+  siExpo,
   siFramer,
   siGit,
   siGithub,
@@ -13,11 +14,13 @@ import {
   siJavascript,
   siNextdotjs,
   siNodedotjs,
+  siNuxt,
   siPhp,
   siReact,
   siTailwindcss,
   siTypescript,
   siVercel,
+  siVuedotjs,
   type SimpleIcon,
 } from "simple-icons";
 import {
@@ -39,7 +42,11 @@ interface BrandLogoSpec {
 
 const BRAND_LOGOS: Record<string, BrandLogoSpec> = {
   nextjs: { icon: siNextdotjs, adaptInk: true },
+  nuxt: { icon: siNuxt, brandColor: "#00DC82" },
+  vuejs: { icon: siVuedotjs, brandColor: "#4FC08D" },
   react: { icon: siReact, brandColor: "#0EA5E9" },
+  "react-native": { icon: siReact, brandColor: "#0284C7" },
+  expo: { icon: siExpo, adaptInk: true },
   typescript: { icon: siTypescript, brandColor: "#3178C6" },
   javascript: { icon: siJavascript, brandColor: "#EAB308" },
   tailwind: { icon: siTailwindcss, brandColor: "#06B6D4" },

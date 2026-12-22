@@ -63,11 +63,6 @@ export const UI_COPY: Record<
       associatedWith: string;
       categories: Record<ProjectCategory, string>;
     };
-    recentPosts: {
-      eyebrow: string;
-      heading: string;
-      subtitle: string;
-    };
     contact: {
       eyebrow: string;
       heading: string;
@@ -167,12 +162,6 @@ export const UI_COPY: Record<
         Submission: "Submission",
         "UI/UX": "UI/UX",
       },
-    },
-    recentPosts: {
-      eyebrow: "Recent Posts",
-      heading: "Latest Case Notes & Highlights",
-      subtitle:
-        "Recent featured builds focusing on responsive website cloning and UI/UX redesign.",
     },
     contact: {
       eyebrow: "Contact",
@@ -275,12 +264,6 @@ export const UI_COPY: Record<
         Submission: "Submission",
         "UI/UX": "UI/UX",
       },
-    },
-    recentPosts: {
-      eyebrow: "Postingan Terbaru",
-      heading: "Sorotan & Catatan Proyek Terbaru",
-      subtitle:
-        "Sorotan proyek terbaru seputar kloning web responsif dan desain ulang UI/UX.",
     },
     contact: {
       eyebrow: "Kontak",
