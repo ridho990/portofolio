@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
-  LayoutGroup,
+  animate,
   motion,
+  useMotionValue,
   useScroll,
   useSpring,
 } from "framer-motion";
@@ -28,6 +29,13 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const navRef = useRef<HTMLElement>(null);
+  const navLinkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const hasMeasuredNavRef = useRef(false);
+  const indicatorX = useMotionValue(0);
+  const indicatorWidth = useMotionValue(0);
+  const indicatorOpacity = useMotionValue(0);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -74,6 +82,38 @@ export function Navbar() {
     };
   }, []);
 
+  useLayoutEffect(() => {
+    const syncIndicator = (instant = false) => {
+      const activeEl = navLinkRefs.current[activeId];
+      if (!activeEl) return;
+      const nextX = activeEl.offsetLeft;
+      const nextWidth = activeEl.offsetWidth;
+      if (nextWidth === 0) return;
+
+      if (!hasMeasuredNavRef.current || instant) {
+        indicatorX.set(nextX);
+        indicatorWidth.set(nextWidth);
+        indicatorOpacity.set(1);
+        hasMeasuredNavRef.current = true;
+        return;
+      }
+
+      animate(indicatorX, nextX, SPRING_SNAPPY);
+      animate(indicatorWidth, nextWidth, SPRING_SNAPPY);
+      indicatorOpacity.set(1);
+    };
+
+    syncIndicator();
+
+    const navEl = navRef.current;
+    if (!navEl || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => {
+      syncIndicator(true);
+    });
+    ro.observe(navEl);
+    return () => ro.disconnect();
+  }, [activeId, locale, indicatorX, indicatorWidth, indicatorOpacity]);
+
   const handleNavClick = (id: string) => {
     setActiveId(id);
     setMobileOpen(false);
@@ -110,31 +150,38 @@ export function Navbar() {
 
         {/* Centered Desktop Navigation */}
         <nav
+          ref={navRef}
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="relative hidden lg:flex items-center gap-1"
         >
+          <motion.span
+            id="active-nav-indicator"
+            aria-hidden="true"
+            style={{
+              x: indicatorX,
+              width: indicatorWidth,
+              opacity: indicatorOpacity,
+            }}
+            className="pointer-events-none absolute top-0 bottom-0 left-0 z-0 rounded-full bg-subtle"
+          />
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  navLinkRefs.current[item.id] = el;
+                }}
                 id={`nav-link-${item.id}`}
                 href={item.href}
                 onClick={() => handleNavClick(item.id)}
-                className={`relative px-3.5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
+                className={`relative z-10 px-3.5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
                   isActive
                     ? "text-accent"
                     : "text-ink-secondary hover:text-ink"
                 }`}
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="active-nav-indicator"
-                    transition={SPRING_SNAPPY}
-                    className="absolute inset-0 z-0 rounded-full bg-subtle"
-                  />
-                )}
-                <span className="relative z-10">{copy[item.key]}</span>
+                {copy[item.key]}
               </a>
             );
           })}
@@ -142,41 +189,40 @@ export function Navbar() {
 
         {/* Right Actions: Language Toggle + Theme Toggle + Royal Blue CTA */}
         <div className="flex items-center gap-2">
-          {/* Bilingual EN / ID Pill Switcher */}
-          <LayoutGroup id="lang-switcher">
-            <div
-              role="group"
-              aria-label="Switch language"
-              className="inline-flex items-center rounded-full border editorial-hairline bg-surface p-0.5"
-            >
-              {LOCALES.map((item) => {
-                const isActive = locale === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    id={`lang-toggle-${item.id}`}
-                    type="button"
-                    onClick={() => setLocale(item.id)}
-                    aria-pressed={isActive}
-                    className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "text-white"
-                        : "text-ink-secondary hover:text-ink"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-lang-pill"
-                        transition={SPRING_SNAPPY}
-                        className="absolute inset-0 z-0 rounded-full bg-accent"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </LayoutGroup>
+          {/* Bilingual EN / ID Pill Switcher (horizontal-only transform, immune to scroll shifts) */}
+          <div
+            role="group"
+            aria-label="Switch language"
+            className="relative inline-flex items-center rounded-full border editorial-hairline bg-surface p-0.5"
+          >
+            <motion.span
+              id="active-lang-pill"
+              aria-hidden="true"
+              initial={false}
+              animate={{ x: locale === "id" ? "100%" : "0%" }}
+              transition={SPRING_SNAPPY}
+              className="pointer-events-none absolute top-0.5 bottom-0.5 left-0.5 z-0 w-9 rounded-full bg-accent"
+            />
+            {LOCALES.map((item) => {
+              const isActive = locale === item.id;
+              return (
+                <button
+                  key={item.id}
+                  id={`lang-toggle-${item.id}`}
+                  type="button"
+                  onClick={() => setLocale(item.id)}
+                  aria-pressed={isActive}
+                  className={`relative z-10 inline-flex w-9 items-center justify-center rounded-full py-1 text-[11px] font-semibold transition-colors duration-200 cursor-pointer ${
+                    isActive
+                      ? "text-white"
+                      : "text-ink-secondary hover:text-ink"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
 
           <button
             id="theme-toggle"
