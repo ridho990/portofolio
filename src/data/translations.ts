@@ -134,7 +134,7 @@ export const UI_COPY: Record<
     },
     experience: {
       eyebrow: "Journey & Experience",
-      heading: "Work Experience, Internships & Training",
+      heading: "Experience, Internships & Training",
       subtitle:
         "My track record across frontend development, mentoring, laboratory teaching, and certified bootcamp programs.",
       educationEyebrow: "Education",
@@ -142,7 +142,7 @@ export const UI_COPY: Record<
       gpaLabel: "GPA",
       categories: {
         All: "All",
-        Kerja: "Work Experience",
+        Kerja: "Part Time",
         Magang: "Internship",
         Pelatihan: "Training",
       },
@@ -242,7 +242,7 @@ export const UI_COPY: Record<
     },
     experience: {
       eyebrow: "Perjalanan & Pengalaman",
-      heading: "Pengalaman Kerja, Magang & Pelatihan",
+      heading: "Pengalaman, Magang & Pelatihan",
       subtitle:
         "Rekam jejak saya di bidang pengembangan frontend, mentoring, asisten laboratorium, dan program pelatihan bersertifikat.",
       educationEyebrow: "Pendidikan",
@@ -250,7 +250,7 @@ export const UI_COPY: Record<
       gpaLabel: "IPK",
       categories: {
         All: "Semua",
-        Kerja: "Pengalaman Kerja",
+        Kerja: "Part Time",
         Magang: "Magang",
         Pelatihan: "Pelatihan",
       },
