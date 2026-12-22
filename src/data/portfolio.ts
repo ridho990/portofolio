@@ -352,7 +352,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "exp-dicoding-mentor",
     category: "Kerja",
-    categoryLabel: { en: "Work Experience", id: "Pengalaman Kerja" },
+    categoryLabel: { en: "Part Time", id: "Part Time" },
     role: {
       en: "Mentor — Certified Independent Study Batch 7 & Coding Camp Powered By DBS Foundation 2025",
       id: "Mentor Studi Independen Bersertifikat Batch 7 & Mentor Coding Camp Powered By DBS Foundation 2025",
@@ -419,7 +419,7 @@ export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "exp-unila-aslab",
     category: "Kerja",
-    categoryLabel: { en: "Work Experience", id: "Pengalaman Kerja" },
+    categoryLabel: { en: "Part Time", id: "Part Time" },
     role: { en: "Laboratory Assistant", id: "Asisten Laboratorium" },
     organization: {
       en: "Informatics Engineering Computer Lab — University of Lampung",
@@ -598,11 +598,12 @@ export const PROJECTS: ProjectItem[] = [
     },
     organization: "Dicoding Indonesia (MSIB Batch 5)",
     description: {
-      en: "Nutrify is a food recommendation website developed as a capstone project for the MSIB Batch 5 program with Dicoding. It provides nutritional information and helps users manage their daily intake of calories, carbohydrates, protein, and fat. Served as Project Manager and Developer using React.js, TypeScript, and Express.js—managing task distribution, MVP prioritization, UI design, and frontend development. Completed before the deadline and recognized as the Best Capstone Project among 100 teams.",
-      id: "Nutrify adalah website rekomendasi makanan yang dikembangkan sebagai capstone project program MSIB Batch 5 bersama Dicoding. Aplikasi ini menyediakan informasi nutrisi dan membantu pengguna mengelola asupan harian kalori, karbohidrat, protein, dan lemak. Berperan sebagai Project Manager sekaligus Developer menggunakan React.js, TypeScript, dan Express.js—mengatur distribusi tugas, prioritas MVP, desain UI, dan pengembangan frontend. Selesai sebelum tenggat dan meraih penghargaan Best Capstone Project dari 100 tim.",
+      en: "Nutrify is a food recommendation website developed as a capstone project for the MSIB Batch 5 program with Dicoding. It provides nutritional information and helps users manage their daily intake of calories, carbohydrates, protein, and fat. Served as Project Manager and Developer using React.js, TypeScript, and Express.js—managing task distribution, MVP prioritization, UI design, and frontend development. Completed before the deadline and recognized as the Best Capstone Project among 100 teams. (Note: the live application server is currently offline; the link points to the project GitHub repository.)",
+      id: "Nutrify adalah website rekomendasi makanan yang dikembangkan sebagai capstone project program MSIB Batch 5 bersama Dicoding. Aplikasi ini menyediakan informasi nutrisi dan membantu pengguna mengelola asupan harian kalori, karbohidrat, protein, dan lemak. Berperan sebagai Project Manager sekaligus Developer menggunakan React.js, TypeScript, dan Express.js—mengatur distribusi tugas, prioritas MVP, desain UI, dan pengembangan frontend. Selesai sebelum tenggat dan meraih penghargaan Best Capstone Project dari 100 tim. (Catatan: server aplikasi saat ini sedang mati; tautan mengarah ke repositori GitHub proyek.)",
     },
     image: "/images/nutrify.png",
     imageAlt: "Nutrify food recommendation website showcase",
+    url: "https://github.com/Nutrify-Dicoding",
     stack: ["React.js", "TypeScript", "Express.js", "Project Management"],
     note: "Best Capstone",
   },
@@ -623,6 +624,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     image: "/images/eatexplorer.jpeg",
     imageAlt: "EatExplorer restaurant information website showcase",
+    url: "https://katalog-resto-pwa.vercel.app/",
     stack: ["PWA", "REST API", "Jest", "Accessibility", "Frontend"],
   },
   {
@@ -638,6 +640,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     image: "/images/monitoring-covid19.jpeg",
     imageAlt: "Monitoring Covid-19 web application showcase",
+    url: "https://ridho990.github.io/monitoring-covid/public/index.html",
     stack: ["Figma", "HTML5", "Tailwind CSS", "JavaScript", "Webpack"],
   },
   {
