@@ -93,7 +93,7 @@ function TechBrandIcon({ item }: { item: TechItem }) {
   const spec = BRAND_LOGOS[item.id];
   if (!spec) {
     return (
-      <span className="font-mono text-xs font-bold text-accent">
+      <span className="font-display text-xs font-bold text-accent">
         {item.short}
       </span>
     );
@@ -136,7 +136,9 @@ function MarqueeCard({
         <p className="truncate font-display text-sm font-semibold text-ink">
           {item.name}
         </p>
-        <p className="truncate text-xs text-ink-muted">{item.level}</p>
+        <p className="truncate font-secondary text-xs text-ink-muted">
+          {item.level}
+        </p>
       </div>
     </div>
   );
@@ -155,13 +157,13 @@ export function TechStackSection() {
     >
       <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
         <div className="max-w-xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             Tech Stack
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
             Technologies &amp; Tools I Build With
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-base">
+          <p className="mt-2.5 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base">
             Alat dan teknologi modern yang saya gunakan untuk merancang,
             membangun, dan menghidupkan antarmuka web yang cepat serta responsif.
           </p>

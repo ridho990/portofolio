@@ -59,8 +59,8 @@ export function RecentPostsSection() {
                 />
               </div>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1.5 font-mono">
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-secondary text-xs text-ink-muted">
+                <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-accent" />
                   {post.date}
                 </span>
@@ -88,7 +88,7 @@ export function RecentPostsSection() {
                 </span>
               </div>
 
-              <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-2.5 font-secondary text-sm leading-relaxed text-ink-secondary">
                 {post.description}
               </p>
             </a>

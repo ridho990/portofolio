@@ -83,7 +83,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_EDITORIAL }}
-              className="mt-8 max-w-xs text-sm leading-relaxed text-ink-secondary lg:mt-16"
+              className="mt-8 max-w-xs font-secondary text-sm leading-relaxed text-ink-secondary lg:mt-16"
             >
               {PROFILE.heroIntro}
             </motion.p>
@@ -143,7 +143,7 @@ export function HeroSection() {
                 ))}
               </div>
 
-              <p className="mt-3.5 max-w-[240px] text-xs leading-relaxed text-ink-secondary sm:text-sm">
+              <p className="mt-3.5 max-w-[240px] font-secondary text-xs leading-relaxed text-ink-secondary sm:text-sm">
                 {PROFILE.heroTagline}
               </p>
             </motion.div>

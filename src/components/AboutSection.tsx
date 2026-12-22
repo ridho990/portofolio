@@ -34,7 +34,7 @@ export function AboutSection() {
                     Frontend &amp; UI/UX Redesign
                   </p>
                 </div>
-                <span className="rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-accent">
+                <span className="rounded-full bg-accent-soft px-2.5 py-1 font-secondary text-[11px] font-semibold text-accent">
                   Lampung, ID
                 </span>
               </div>
@@ -43,13 +43,13 @@ export function AboutSection() {
 
           {/* Right About Copy */}
           <Reveal delay={0.08} className="lg:col-span-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               About Me
             </p>
             <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
               {PROFILE.aboutHeading}
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-ink-secondary sm:text-base sm:leading-[1.8]">
+            <p className="mt-4 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base sm:leading-[1.8]">
               {PROFILE.bio}
             </p>
 

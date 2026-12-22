@@ -96,7 +96,7 @@ export function ContactSection() {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <span className="truncate font-mono text-sm font-medium text-ink">
+                  <span className="truncate font-secondary text-sm font-medium text-ink">
                     {PROFILE.email}
                   </span>
                 </span>
@@ -155,7 +155,7 @@ export function ContactSection() {
                         <p className="text-sm font-semibold text-ink leading-tight">
                           {social.label}
                         </p>
-                        <p className="truncate text-xs text-ink-muted mt-0.5">
+                        <p className="truncate font-secondary text-xs text-ink-muted mt-0.5">
                           {social.handle}
                         </p>
                       </div>
@@ -173,7 +173,7 @@ export function ContactSection() {
               <p className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
                 Contact me, let&rsquo;s make magic together
               </p>
-              <p className="mt-1.5 text-sm text-ink-muted">
+              <p className="mt-1.5 font-secondary text-sm text-ink-muted">
                 Send a message directly via your mail client.
               </p>
 
@@ -193,9 +193,9 @@ export function ContactSection() {
                     <h3 className="mt-4 font-display text-lg font-bold text-ink">
                       Email draft ready!
                     </h3>
-                    <p className="mt-1.5 text-sm text-ink-secondary">
+                    <p className="mt-1.5 font-secondary text-sm text-ink-secondary">
                       Your mail app should open with your message pre-filled for{" "}
-                      <span className="font-mono font-medium text-ink">
+                      <span className="font-secondary font-semibold text-ink">
                         {PROFILE.email}
                       </span>
                       .

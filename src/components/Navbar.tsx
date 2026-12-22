@@ -231,7 +231,7 @@ export function Navbar() {
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-mono text-xs text-ink-muted">
+                    <span className="font-secondary text-xs tabular-nums text-ink-muted">
                       0{idx + 1}
                     </span>
                   </motion.a>
