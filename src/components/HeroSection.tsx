@@ -35,20 +35,20 @@ export function HeroSection() {
         <motion.div
           style={{ x: watermarkX }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 select-none overflow-hidden whitespace-nowrap text-center font-display text-[5.5rem] font-extrabold uppercase tracking-[0.04em] text-ink/[0.045] dark:text-white/[0.05] sm:text-[8.5rem] lg:text-[10.5rem]"
+          className="pointer-events-none absolute inset-x-0 bottom-[18%] select-none overflow-hidden whitespace-nowrap text-center font-display text-[4.25rem] font-extrabold uppercase tracking-[0.04em] text-ink/[0.045] dark:text-white/[0.05] sm:bottom-[17%] sm:text-[7rem] md:bottom-[19%] md:text-[8.5rem] lg:top-[44%] lg:bottom-auto lg:-translate-y-1/2 lg:text-[10.5rem]"
         >
           RIDHO &nbsp; DEVELOPER
         </motion.div>
 
-        <div className="relative z-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-4">
+        <div className="relative z-10 grid grid-cols-1 items-end gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4 lg:grid-cols-12 lg:gap-4">
           {/* Left Column */}
-          <div className="flex flex-col justify-between pb-2 lg:col-span-4 lg:min-h-[450px] lg:pb-12">
-            <div>
+          <div className="flex flex-col items-center justify-between text-center sm:h-full sm:items-start sm:text-left lg:col-span-4 lg:min-h-[450px] lg:pb-12">
+            <div className="flex flex-col items-center sm:items-start">
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
-                className="font-display text-5xl leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4rem]"
+                className="font-display text-5xl leading-[1.02] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[4rem]"
               >
                 <span className="block font-normal italic">
                   {copy.greeting}
@@ -62,7 +62,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.12, ease: EASE_EDITORIAL }}
-                className="mt-6 flex flex-wrap items-center gap-2.5"
+                className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start"
               >
                 <a
                   id="hero-discuss-btn"
@@ -90,20 +90,20 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_EDITORIAL }}
-              className="mt-8 max-w-xs font-secondary text-sm leading-relaxed text-ink-secondary lg:mt-16"
+              className="mt-6 max-w-sm font-secondary text-sm leading-relaxed text-ink-secondary sm:mt-8 sm:max-w-xs lg:mt-16"
             >
               {pickText(PROFILE.heroIntro, locale)}
             </motion.p>
           </div>
 
           {/* Center Column: Frameless Cutout Portrait seated flush at bottom */}
-          <div className="order-last flex items-end justify-center self-end lg:order-none lg:col-span-4">
+          <div className="order-last flex items-end justify-center self-end sm:col-span-2 sm:pt-2 lg:order-none lg:col-span-4 lg:pt-0">
             <motion.div
               style={{ y: portraitY }}
               initial={{ opacity: 0, y: 28, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.72, delay: 0.08, ease: EASE_EDITORIAL }}
-              className="group relative -mb-1 aspect-[307/471] w-[240px] select-none sm:w-[290px] lg:w-[325px]"
+              className="group relative -mb-1 aspect-[307/471] w-[250px] select-none sm:w-[290px] md:w-[320px] lg:w-[325px]"
             >
               <Image
                 src={PROFILE.avatar}
@@ -111,25 +111,25 @@ export function HeroSection() {
                 fill
                 priority
                 fetchPriority="high"
-                sizes="(max-width: 640px) 240px, (max-width: 1024px) 290px, 325px"
+                sizes="(max-width: 640px) 250px, (max-width: 768px) 290px, (max-width: 1024px) 320px, 325px"
                 className="object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,23,42,0.16)] transition-transform duration-700 ease-out origin-bottom group-hover:scale-[1.03]"
               />
             </motion.div>
           </div>
 
           {/* Right Column */}
-          <div className="flex flex-col justify-between pb-2 lg:col-span-4 lg:min-h-[450px] lg:items-end lg:pb-12 lg:text-right">
+          <div className="flex flex-col items-center justify-between text-center sm:h-full sm:items-end sm:text-right lg:col-span-4 lg:min-h-[450px] lg:pb-12">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE_EDITORIAL }}
-              className="flex flex-col lg:items-end"
+              className="flex flex-col items-center sm:items-end"
             >
               <p className="font-display text-sm font-semibold text-ink">
                 {copy.followMe}
               </p>
 
-              <div className="mt-3 flex items-center gap-2">
+              <div className="mt-3 flex items-center justify-center gap-2 sm:justify-end">
                 {SOCIAL_LINKS.map((social) => (
                   <a
                     key={social.id}
@@ -146,7 +146,7 @@ export function HeroSection() {
                 ))}
               </div>
 
-              <p className="mt-3.5 max-w-[240px] font-secondary text-xs leading-relaxed text-ink-secondary sm:text-sm">
+              <p className="mt-3.5 max-w-[260px] font-secondary text-xs leading-relaxed text-ink-secondary sm:max-w-[240px] sm:text-sm">
                 {pickText(PROFILE.heroTagline, locale)}
               </p>
             </motion.div>
@@ -155,9 +155,9 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.28, ease: EASE_EDITORIAL }}
-              className="mt-8 lg:mt-16"
+              className="mt-6 sm:mt-8 lg:mt-16"
             >
-              <p className="font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[2.65rem]">
+              <p className="font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-ink sm:text-[2.35rem] md:text-5xl lg:text-[2.65rem]">
                 <span className="block text-ink">WEB</span>
                 <span className="block text-accent">DEVELOPER</span>
               </p>
