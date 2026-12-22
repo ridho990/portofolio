@@ -4,9 +4,14 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Calendar } from "lucide-react";
 import { RECENT_POSTS } from "@/data/portfolio";
+import { pickText, UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 
 export function RecentPostsSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].recentPosts;
+
   return (
     <section
       id="recent-post"
@@ -14,16 +19,16 @@ export function RecentPostsSection() {
     >
       <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            Recent Posts
+          <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            {copy.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
-            Latest Case Notes &amp; Highlights
+            {copy.heading}
           </h2>
         </div>
 
-        <p className="max-w-sm text-sm text-ink-secondary">
-          Sorotan proyek terbaru seputar responsive cloning dan UI/UX redesign.
+        <p className="max-w-sm font-secondary text-sm text-ink-secondary">
+          {copy.subtitle}
         </p>
       </Reveal>
 
@@ -62,7 +67,7 @@ export function RecentPostsSection() {
               <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-secondary text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-3.5 w-3.5 text-accent" />
-                  {post.date}
+                  {pickText(post.date, locale)}
                 </span>
                 <span aria-hidden="true" className="opacity-40">
                   |
@@ -89,7 +94,7 @@ export function RecentPostsSection() {
               </div>
 
               <p className="mt-2.5 font-secondary text-sm leading-relaxed text-ink-secondary">
-                {post.description}
+                {pickText(post.description, locale)}
               </p>
             </a>
           </motion.article>

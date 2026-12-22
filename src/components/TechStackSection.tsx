@@ -27,6 +27,8 @@ import {
   type TechCategory,
   type TechItem,
 } from "@/data/portfolio";
+import { UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import { Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 
 interface BrandLogoSpec {
@@ -145,6 +147,8 @@ function MarqueeCard({
 }
 
 export function TechStackSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].tech;
   const [activeCategory, setActiveCategory] = useState<TechCategory>("All");
 
   const row1Items = [...TECH_STACK_ROW_1, ...TECH_STACK_ROW_1];
@@ -158,51 +162,54 @@ export function TechStackSection() {
       <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
         <div className="max-w-xl">
           <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            Tech Stack
+            {copy.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
-            Technologies &amp; Tools I Build With
+            {copy.heading}
           </h2>
           <p className="mt-2.5 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base">
-            Alat dan teknologi modern yang saya gunakan untuk merancang,
-            membangun, dan menghidupkan antarmuka web yang cepat serta responsif.
+            {copy.subtitle}
           </p>
         </div>
 
-        {/* Category highlight filter */}
+        {/* Single-row sleek pill bar (horizontally scrollable on narrow mobile) */}
         <LayoutGroup id="tech-filters">
-          <div
-            role="tablist"
-            aria-label="Highlight tech stack by category"
-            className="inline-flex w-fit max-w-full flex-wrap items-center gap-1 rounded-full border editorial-hairline bg-tinted p-1.5"
-          >
-            {TECH_CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  id={`tech-filter-${category.toLowerCase()}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 cursor-pointer ${
-                    isActive
-                      ? "text-white"
-                      : "text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-tech-pill"
-                      transition={SPRING_SNAPPY}
-                      className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10">{category}</span>
-                </button>
-              );
-            })}
+          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
+            <div
+              role="tablist"
+              aria-label="Highlight tech stack by category"
+              className="inline-flex w-max flex-nowrap items-center gap-1"
+            >
+              {TECH_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    id={`tech-filter-${category.toLowerCase()}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? "text-white"
+                        : "text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-tech-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {copy.categories[category]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </LayoutGroup>
       </Reveal>
@@ -236,9 +243,8 @@ export function TechStackSection() {
         </div>
       </div>
 
-      <p className="mt-4 text-center text-xs text-ink-muted">
-        Arahkan kursor ke kartu untuk menjeda animasi, atau pilih kategori untuk
-        menyorot keahlian terkait.
+      <p className="mt-4 text-center font-secondary text-xs text-ink-muted">
+        {copy.hint}
       </p>
     </section>
   );

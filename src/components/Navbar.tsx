@@ -3,17 +3,28 @@
 import { useEffect, useState } from "react";
 import {
   AnimatePresence,
+  LayoutGroup,
   motion,
   useScroll,
   useSpring,
 } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
+import { UI_COPY } from "@/data/translations";
 import { useTheme } from "@/components/ThemeProvider";
+import { useLanguage, type Locale } from "@/components/LanguageProvider";
 import { EASE_EDITORIAL, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+
+const LOCALES: { id: Locale; label: string }[] = [
+  { id: "en", label: "EN" },
+  { id: "id", label: "ID" },
+];
 
 export function Navbar() {
   const { theme, mounted, toggleTheme } = useTheme();
+  const { locale, setLocale } = useLanguage();
+  const copy = UI_COPY[locale].nav;
+
   const [activeId, setActiveId] = useState<string>(NAV_ITEMS[0].id);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -84,7 +95,7 @@ export function Navbar() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-8 lg:px-10">
         {/* Stylized Editorial Brand */}
         <a
           id="brand-logo"
@@ -123,14 +134,50 @@ export function Navbar() {
                     className="absolute inset-0 z-0 rounded-full bg-subtle"
                   />
                 )}
-                <span className="relative z-10">{item.label}</span>
+                <span className="relative z-10">{copy[item.key]}</span>
               </a>
             );
           })}
         </nav>
 
-        {/* Right Actions: Theme Toggle + Royal Blue CTA Pill */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Actions: Language Toggle + Theme Toggle + Royal Blue CTA */}
+        <div className="flex items-center gap-2">
+          {/* Bilingual EN / ID Pill Switcher */}
+          <LayoutGroup id="lang-switcher">
+            <div
+              role="group"
+              aria-label="Switch language"
+              className="inline-flex items-center rounded-full border editorial-hairline bg-surface p-0.5"
+            >
+              {LOCALES.map((item) => {
+                const isActive = locale === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    id={`lang-toggle-${item.id}`}
+                    type="button"
+                    onClick={() => setLocale(item.id)}
+                    aria-pressed={isActive}
+                    className={`relative rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? "text-white"
+                        : "text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-lang-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 z-0 rounded-full bg-accent"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
+
           <button
             id="theme-toggle"
             type="button"
@@ -177,7 +224,7 @@ export function Navbar() {
             onClick={() => handleNavClick("contact")}
             className="hidden sm:inline-flex items-center justify-center rounded-full bg-accent px-5 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           >
-            Get in Touch
+            {copy.cta}
           </a>
 
           <button
@@ -230,7 +277,7 @@ export function Navbar() {
                         : "text-ink-secondary hover:bg-tinted hover:text-ink"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    <span>{copy[item.key]}</span>
                     <span className="font-secondary text-xs tabular-nums text-ink-muted">
                       0{idx + 1}
                     </span>
@@ -242,7 +289,7 @@ export function Navbar() {
                 onClick={() => handleNavClick("contact")}
                 className="mt-2 inline-flex items-center justify-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"
               >
-                Get in Touch
+                {copy.cta}
               </a>
             </div>
           </motion.nav>

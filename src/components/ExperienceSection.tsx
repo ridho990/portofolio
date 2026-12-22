@@ -14,14 +14,19 @@ import {
   Building2,
   Calendar,
   ChevronDown,
+  GraduationCap,
   MapPin,
+  Trophy,
 } from "lucide-react";
 import {
+  EDUCATION,
   EXPERIENCE_CATEGORIES,
   EXPERIENCES,
   type ExperienceCategory,
   type ExperienceItem,
 } from "@/data/portfolio";
+import { pickText, UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import {
   EASE_EDITORIAL,
   Reveal,
@@ -40,6 +45,9 @@ function CategoryIcon({ category }: { category: ExperienceItem["category"] }) {
 }
 
 export function ExperienceSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].experience;
+
   const [activeCategory, setActiveCategory] =
     useState<ExperienceCategory>("All");
   const [expandedId, setExpandedId] = useState<string | null>(
@@ -87,69 +95,70 @@ export function ExperienceSection() {
       <Reveal className="flex flex-col gap-6 mb-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Journey &amp; Experience
+            <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              {copy.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
-              Pengalaman Kerja, Magang &amp; Pelatihan
+              {copy.heading}
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-ink-secondary">
-            Rekam jejak perjalanan saya di dunia pengembangan web, proyek
-            magang/kampus, serta pelatihan bersertifikat.
+          <p className="max-w-md font-secondary text-sm leading-relaxed text-ink-secondary">
+            {copy.subtitle}
           </p>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Single-row sleek pill bar (horizontally scrollable on narrow mobile) */}
         <LayoutGroup id="experience-filters">
-          <div
-            role="tablist"
-            aria-label="Filter pengalaman berdasarkan kategori"
-            className="inline-flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-full border editorial-hairline bg-tinted p-1.5"
-          >
-            {EXPERIENCE_CATEGORIES.map((tab) => {
-              const isActive = activeCategory === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`exp-filter-${tab.id.toLowerCase()}`}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  onClick={() => {
-                    setActiveCategory(tab.id);
-                    const firstMatch =
-                      tab.id === "All"
-                        ? EXPERIENCES[0]
-                        : EXPERIENCES.find((e) => e.category === tab.id);
-                    if (firstMatch) setExpandedId(firstMatch.id);
-                  }}
-                  className={`relative whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-colors duration-200 cursor-pointer sm:text-sm ${
-                    isActive
-                      ? "text-white"
-                      : "text-ink-secondary hover:text-ink"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="active-exp-pill"
-                      transition={SPRING_SNAPPY}
-                      className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <span>{tab.label}</span>
-                    <span
-                      className={`font-secondary text-[11px] tabular-nums ${
-                        isActive ? "opacity-85" : "text-ink-muted"
-                      }`}
-                    >
-                      {counts[tab.id]}
+          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
+            <div
+              role="tablist"
+              aria-label="Filter experience by category"
+              className="inline-flex w-max flex-nowrap items-center gap-1"
+            >
+              {EXPERIENCE_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    id={`exp-filter-${category.toLowerCase()}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActiveCategory(category);
+                      const firstMatch =
+                        category === "All"
+                          ? EXPERIENCES[0]
+                          : EXPERIENCES.find((e) => e.category === category);
+                      if (firstMatch) setExpandedId(firstMatch.id);
+                    }}
+                    className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm ${
+                      isActive
+                        ? "text-white"
+                        : "text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="active-exp-pill"
+                        transition={SPRING_SNAPPY}
+                        className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      <span>{copy.categories[category]}</span>
+                      <span
+                        className={`font-secondary text-[11px] tabular-nums ${
+                          isActive ? "opacity-85" : "text-ink-muted"
+                        }`}
+                      >
+                        {counts[category]}
+                      </span>
                     </span>
-                  </span>
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </LayoutGroup>
       </Reveal>
@@ -215,25 +224,25 @@ export function ExperienceSection() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent">
-                            {item.categoryLabel}
+                            {pickText(item.categoryLabel, locale)}
                           </span>
                           <span className="inline-flex items-center gap-1 font-secondary text-xs tabular-nums text-ink-muted">
                             <Calendar className="h-3.5 w-3.5 text-accent" />
-                            {item.period}
+                            {pickText(item.period, locale)}
                           </span>
                         </div>
 
                         <h3 className="mt-2.5 font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
-                          {item.role}
+                          {pickText(item.role, locale)}
                         </h3>
 
                         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 font-secondary text-xs text-ink-secondary sm:text-sm">
                           <span className="font-medium text-ink-secondary">
-                            {item.organization}
+                            {pickText(item.organization, locale)}
                           </span>
                           <span className="inline-flex items-center gap-1 text-ink-muted">
                             <MapPin className="h-3.5 w-3.5" />
-                            {item.location}
+                            {pickText(item.location, locale)}
                           </span>
                         </div>
                       </div>
@@ -260,20 +269,20 @@ export function ExperienceSection() {
                         >
                           <div className="border-t editorial-hairline px-5 pt-4 pb-6 sm:px-6">
                             <p className="font-secondary text-sm leading-relaxed text-ink-secondary">
-                              {item.summary}
+                              {pickText(item.summary, locale)}
                             </p>
 
                             <ul className="mt-3.5 space-y-2">
-                              {item.highlights.map((point) => (
+                              {item.highlights.map((point, pointIdx) => (
                                 <li
-                                  key={point}
+                                  key={`${item.id}-pt-${pointIdx}`}
                                   className="flex items-start gap-2.5 font-secondary text-sm leading-relaxed text-ink-secondary"
                                 >
                                   <span
                                     aria-hidden="true"
                                     className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                                   />
-                                  <span>{point}</span>
+                                  <span>{pickText(point, locale)}</span>
                                 </li>
                               ))}
                             </ul>
@@ -299,6 +308,93 @@ export function ExperienceSection() {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      {/* Education Showcase */}
+      <Reveal delay={0.08} className="mt-14">
+        <div id="education" className="mb-6">
+          <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+            {copy.educationEyebrow}
+          </p>
+          <h3 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-ink sm:text-3xl">
+            {copy.educationHeading}
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5">
+          {EDUCATION.map((edu) => (
+            <motion.article
+              key={edu.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+              className="editorial-card group relative overflow-hidden rounded-3xl p-6 sm:p-8"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex items-start gap-4">
+                  <span
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.55)]"
+                    aria-hidden="true"
+                  >
+                    <GraduationCap className="h-6 w-6" />
+                  </span>
+
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-0.5 font-secondary text-xs font-semibold text-accent">
+                        <Trophy className="h-3.5 w-3.5" />
+                        {pickText(edu.honorsBadge, locale)}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-secondary text-xs tabular-nums text-ink-muted">
+                        <Calendar className="h-3.5 w-3.5 text-accent" />
+                        {pickText(edu.period, locale)}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-2.5 font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                      {pickText(edu.institution, locale)}
+                    </h4>
+
+                    <p className="mt-1 font-secondary text-sm font-medium text-ink-secondary sm:text-base">
+                      {pickText(edu.degree, locale)}
+                    </p>
+
+                    <p className="mt-1 inline-flex items-center gap-1 font-secondary text-xs text-ink-muted">
+                      <MapPin className="h-3.5 w-3.5" />
+                      {pickText(edu.location, locale)}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Highlighted GPA Pill */}
+                <div className="flex shrink-0 flex-row items-baseline gap-2 rounded-2xl border editorial-hairline bg-tinted px-4 py-3 sm:flex-col sm:items-end sm:gap-0.5">
+                  <span className="font-secondary text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    {copy.gpaLabel}
+                  </span>
+                  <span className="font-display text-2xl font-bold tracking-tight tabular-nums text-accent">
+                    {edu.gpa}
+                  </span>
+                </div>
+              </div>
+
+              <ul className="mt-5 space-y-2 border-t editorial-hairline pt-5">
+                {edu.highlights.map((point, idx) => (
+                  <li
+                    key={`${edu.id}-hl-${idx}`}
+                    className="flex items-start gap-2.5 font-secondary text-sm leading-relaxed text-ink-secondary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    />
+                    <span>{pickText(point, locale)}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.article>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

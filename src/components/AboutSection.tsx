@@ -1,12 +1,82 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
-import { PROFILE } from "@/data/portfolio";
+import {
+  ArrowRight,
+  Code2,
+  Download,
+  GraduationCap,
+  Layers,
+  Users,
+} from "lucide-react";
+import {
+  EXPERIENCES,
+  PROFILE,
+  PROJECTS,
+  TECH_STACK_ROW_1,
+  TECH_STACK_ROW_2,
+} from "@/data/portfolio";
+import { pickText, UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 
+const FOCUS_PILLARS = [
+  {
+    id: "frontend",
+    icon: Code2,
+    title: { en: "Frontend Engineering", id: "Frontend Engineering" },
+    desc: {
+      en: "Next.js, React, Nuxt 3, TypeScript, and clean semantic HTML.",
+      id: "Next.js, React, Nuxt 3, TypeScript, dan semantic HTML yang rapi.",
+    },
+  },
+  {
+    id: "product",
+    icon: Layers,
+    title: {
+      en: "UI Implementation & SEO",
+      id: "Implementasi UI & Optimasi SEO",
+    },
+    desc: {
+      en: "Pixel-accurate slicing, responsive layouts, accessibility, and SEO.",
+      id: "Slicing presisi, tata letak responsif, aksesibilitas, dan optimasi SEO.",
+    },
+  },
+  {
+    id: "mentoring",
+    icon: Users,
+    title: { en: "Mentoring & Leadership", id: "Mentoring & Kepemimpinan" },
+    desc: {
+      en: "Guiding project teams, university labs, and bootcamp cohorts.",
+      id: "Memimpin tim proyek, asisten praktikum, dan mentoring peserta bootcamp.",
+    },
+  },
+];
+
 export function AboutSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].about;
+
+  const techCount = TECH_STACK_ROW_1.length + TECH_STACK_ROW_2.length;
+  const stats = [
+    {
+      value: "3.93",
+      label: { en: "GPA · 1st Best Graduate", id: "IPK · Lulusan Terbaik #1" },
+    },
+    {
+      value: `${PROJECTS.length}+`,
+      label: { en: "Projects Built", id: "Proyek Dibangun" },
+    },
+    {
+      value: `${EXPERIENCES.length}`,
+      label: { en: "IT Experiences", id: "Pengalaman IT" },
+    },
+    {
+      value: `${techCount}+`,
+      label: { en: "Tech Stack & Tools", id: "Tech Stack & Alat" },
+    },
+  ];
+
   return (
     <section
       id="about"
@@ -14,29 +84,44 @@ export function AboutSection() {
     >
       <div className="sky-wash-top overflow-hidden rounded-[2rem] border editorial-hairline px-6 py-12 sm:px-10 sm:py-16 lg:px-12">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Visual Card */}
+          {/* Left Editorial Focus Card (replaces unrelated project photo) */}
           <Reveal className="lg:col-span-5">
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl border editorial-hairline bg-surface shadow-[0_20px_42px_-18px_rgba(37,99,235,0.2)]">
-              <Image
-                src="/images/webft.png"
-                alt="Featured UI/UX redesign work by Ridho Ahmad Fauzi"
-                fill
-                loading="eager"
-                sizes="(max-width: 1024px) 100vw, 460px"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border editorial-hairline bg-surface/92 px-4 py-2.5 backdrop-blur-md">
+            <div className="editorial-card rounded-3xl p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-3 border-b editorial-hairline pb-4">
                 <div>
-                  <p className="text-xs font-semibold text-ink">
+                  <p className="font-display text-base font-bold text-ink">
                     {PROFILE.name}
                   </p>
-                  <p className="text-[11px] text-ink-muted">
-                    Frontend &amp; UI/UX Redesign
+                  <p className="font-secondary text-xs text-ink-muted">
+                    {locale === "id"
+                      ? "S1 Teknik Informatika · Web Developer"
+                      : "B.Sc. Informatics Engineering · Web Developer"}
                   </p>
                 </div>
-                <span className="rounded-full bg-accent-soft px-2.5 py-1 font-secondary text-[11px] font-semibold text-accent">
-                  Lampung, ID
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+                  <GraduationCap className="h-5 w-5" />
                 </span>
+              </div>
+
+              <div className="mt-5 space-y-4">
+                {FOCUS_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <div key={pillar.id} className="flex items-start gap-3.5">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-tinted text-accent">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-display text-sm font-semibold text-ink">
+                          {pickText(pillar.title, locale)}
+                        </p>
+                        <p className="mt-0.5 font-secondary text-xs leading-relaxed text-ink-secondary">
+                          {pickText(pillar.desc, locale)}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </Reveal>
@@ -44,13 +129,13 @@ export function AboutSection() {
           {/* Right About Copy */}
           <Reveal delay={0.08} className="lg:col-span-7">
             <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              About Me
+              {copy.eyebrow}
             </p>
             <h2 className="mt-2.5 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
-              {PROFILE.aboutHeading}
+              {pickText(PROFILE.aboutHeading, locale)}
             </h2>
             <p className="mt-4 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base sm:leading-[1.8]">
-              {PROFILE.bio}
+              {pickText(PROFILE.bio, locale)}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -62,24 +147,24 @@ export function AboutSection() {
                 className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover"
               >
                 <Download className="h-4 w-4" />
-                <span>Download Resume</span>
+                <span>{copy.downloadResume}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
                 href="#experience"
                 className="inline-flex items-center gap-1.5 rounded-full border editorial-hairline bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-subtle"
               >
-                <span>Lihat Pengalaman</span>
+                <span>{copy.viewExperience}</span>
               </a>
             </div>
           </Reveal>
         </div>
 
-        {/* 4-Column Editorial Metrics Row */}
+        {/* 4-Column Dynamic Editorial Metrics Row */}
         <div className="mt-12 grid grid-cols-2 gap-6 border-t editorial-hairline pt-10 md:grid-cols-4">
-          {PROFILE.metrics.map((metric, idx) => (
+          {stats.map((metric, idx) => (
             <motion.div
-              key={metric.label}
+              key={metric.value + idx}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
@@ -89,11 +174,11 @@ export function AboutSection() {
                 ease: EASE_EDITORIAL,
               }}
             >
-              <p className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              <p className="font-display text-3xl font-bold tracking-tight tabular-nums text-ink sm:text-4xl">
                 {metric.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-ink-muted sm:text-sm">
-                {metric.label}
+              <p className="mt-1 font-secondary text-xs font-medium text-ink-muted sm:text-sm">
+                {pickText(metric.label, locale)}
               </p>
             </motion.div>
           ))}

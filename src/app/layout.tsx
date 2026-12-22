@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Inter, Poppins } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -40,15 +41,19 @@ export const metadata: Metadata = {
   },
 };
 
-const themeInitScript = `
+const clientInitScript = `
 (function() {
   try {
-    var stored = localStorage.getItem('portfolio-theme');
+    var storedTheme = localStorage.getItem('portfolio-theme');
     var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
+    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
+    }
+    var storedLang = localStorage.getItem('portfolio-lang');
+    if (storedLang === 'id' || storedLang === 'en') {
+      document.documentElement.lang = storedLang;
     }
   } catch (e) {}
 })();
@@ -64,10 +69,12 @@ export default function RootLayout({
       className={`${poppins.variable} ${inter.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: clientInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-canvas text-ink selection:bg-accent-soft">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

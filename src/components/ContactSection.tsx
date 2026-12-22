@@ -11,14 +11,19 @@ import {
   Mail,
 } from "lucide-react";
 import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio";
+import { UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import { EASE_EDITORIAL, Reveal } from "@/components/MotionPrimitives";
 import { SocialIcon } from "@/components/SocialIcons";
 
 export function ContactSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].contact;
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [hasError, setHasError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -39,11 +44,11 @@ export function ContactSection() {
     const trimmedMessage = message.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setError("Please fill in your name, email, and message before sending.");
+      setHasError(true);
       return;
     }
 
-    setError(null);
+    setHasError(false);
     const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
     const body = encodeURIComponent(
       `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\nMessage:\n${trimmedMessage}`
@@ -57,7 +62,7 @@ export function ContactSection() {
     setName("");
     setEmail("");
     setMessage("");
-    setError(null);
+    setHasError(false);
     setSubmitted(false);
   };
 
@@ -70,21 +75,20 @@ export function ContactSection() {
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column */}
           <Reveal className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Contact
+            <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              {copy.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
-              Let&rsquo;s Build Something Together
+              {copy.heading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Satisfied with me? Please contact me — always open to discussing
-              web projects, UI/UX redesigns, and new collaborations.
+            <p className="mt-3 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base">
+              {copy.subtitle}
             </p>
 
             {/* One-click Copy Email */}
             <div className="mt-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
-                Direct Email
+              <p className="font-secondary text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
+                {copy.directEmail}
               </p>
               <button
                 id="copy-email-btn"
@@ -112,7 +116,7 @@ export function ContactSection() {
                         className="inline-flex items-center gap-1 text-accent"
                       >
                         <Check className="h-3.5 w-3.5" />
-                        Copied
+                        {copy.copied}
                       </motion.span>
                     ) : (
                       <motion.span
@@ -124,7 +128,7 @@ export function ContactSection() {
                         className="inline-flex items-center gap-1"
                       >
                         <Copy className="h-3.5 w-3.5" />
-                        Copy
+                        {copy.copy}
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -134,8 +138,8 @@ export function ContactSection() {
 
             {/* Social Links */}
             <div className="mt-7">
-              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
-                Social Profiles
+              <p className="font-secondary text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2.5">
+                {copy.socialProfiles}
               </p>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {SOCIAL_LINKS.map((social) => (
@@ -171,10 +175,10 @@ export function ContactSection() {
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="editorial-card rounded-3xl p-6 sm:p-8">
               <p className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                Contact me, let&rsquo;s make magic together
+                {copy.formTitle}
               </p>
               <p className="mt-1.5 font-secondary text-sm text-ink-muted">
-                Send a message directly via your mail client.
+                {copy.formSubtitle}
               </p>
 
               <AnimatePresence mode="wait">
@@ -191,10 +195,10 @@ export function ContactSection() {
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
                     <h3 className="mt-4 font-display text-lg font-bold text-ink">
-                      Email draft ready!
+                      {copy.draftReadyTitle}
                     </h3>
                     <p className="mt-1.5 font-secondary text-sm text-ink-secondary">
-                      Your mail app should open with your message pre-filled for{" "}
+                      {copy.draftReadyBody}{" "}
                       <span className="font-secondary font-semibold text-ink">
                         {PROFILE.email}
                       </span>
@@ -206,7 +210,7 @@ export function ContactSection() {
                       onClick={handleReset}
                       className="mt-5 inline-flex items-center justify-center rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover transition-colors cursor-pointer"
                     >
-                      Write another message
+                      {copy.writeAnother}
                     </button>
                   </motion.div>
                 ) : (
@@ -223,9 +227,9 @@ export function ContactSection() {
                       <div>
                         <label
                           htmlFor="nama"
-                          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                          className="mb-1.5 block font-secondary text-xs font-semibold uppercase tracking-wider text-ink-muted"
                         >
-                          Name
+                          {copy.nameLabel}
                         </label>
                         <input
                           type="text"
@@ -233,18 +237,18 @@ export function ContactSection() {
                           id="nama"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="Your name"
+                          placeholder={copy.namePlaceholder}
                           required
-                          className="editorial-input w-full rounded-2xl px-4 py-3 text-sm"
+                          className="editorial-input w-full rounded-2xl px-4 py-3 font-secondary text-sm"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="email"
-                          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                          className="mb-1.5 block font-secondary text-xs font-semibold uppercase tracking-wider text-ink-muted"
                         >
-                          Email
+                          {copy.emailLabel}
                         </label>
                         <input
                           type="email"
@@ -252,9 +256,9 @@ export function ContactSection() {
                           id="email"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
+                          placeholder={copy.emailPlaceholder}
                           required
-                          className="editorial-input w-full rounded-2xl px-4 py-3 text-sm"
+                          className="editorial-input w-full rounded-2xl px-4 py-3 font-secondary text-sm"
                         />
                       </div>
                     </div>
@@ -262,9 +266,9 @@ export function ContactSection() {
                     <div>
                       <label
                         htmlFor="pesan"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted"
+                        className="mb-1.5 block font-secondary text-xs font-semibold uppercase tracking-wider text-ink-muted"
                       >
-                        Message
+                        {copy.messageLabel}
                       </label>
                       <textarea
                         name="pesan"
@@ -272,20 +276,20 @@ export function ContactSection() {
                         rows={4}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Tell me about your project or idea..."
+                        placeholder={copy.messagePlaceholder}
                         required
-                        className="editorial-input w-full resize-none rounded-2xl px-4 py-3 text-sm leading-relaxed"
+                        className="editorial-input w-full resize-none rounded-2xl px-4 py-3 font-secondary text-sm leading-relaxed"
                       />
                     </div>
 
-                    {error && (
+                    {hasError && (
                       <motion.p
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         role="alert"
-                        className="text-xs font-medium text-red-600 dark:text-red-400"
+                        className="font-secondary text-xs font-medium text-red-600 dark:text-red-400"
                       >
-                        {error}
+                        {copy.validationError}
                       </motion.p>
                     )}
 
@@ -296,7 +300,7 @@ export function ContactSection() {
                         id="submit"
                         className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                       >
-                        <span>Send Message</span>
+                        <span>{copy.sendButton}</span>
                         <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                       </button>
                     </div>

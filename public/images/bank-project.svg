@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1280" y2="880" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCEBFF" />
+      <stop offset="50%" stop-color="#EFF6FF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+    <linearGradient id="heroCardGrad" x1="120" y1="185" x2="820" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1B3A" />
+      <stop offset="65%" stop-color="#173B7A" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <filter id="windowShadow" x="50" y="34" width="1180" height="720" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#0F172A" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Soft Sky Backdrop -->
+  <rect width="1280" height="880" fill="url(#bgGrad)" />
+  <circle cx="1120" cy="120" r="190" fill="#93C5FD" fill-opacity="0.22" />
+  <circle cx="140" cy="700" r="220" fill="#60A5FA" fill-opacity="0.18" />
+
+  <!-- Elevated Browser Window -->
+  <g filter="url(#windowShadow)">
+    <rect x="90" y="64" width="1100" height="632" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+    <!-- Browser Top Chrome -->
+    <path d="M90 92C90 76.536 102.536 64 118 64H1162C1177.46 64 1190 76.536 1190 92V124H90V92Z" fill="#F8FAFC" />
+    <line x1="90" y1="124" x2="1190" y2="124" stroke="#E2E8F0" stroke-width="1.5" />
+
+    <!-- Window Dots -->
+    <circle cx="132" cy="94" r="7" fill="#CBD5E1" />
+    <circle cx="156" cy="94" r="7" fill="#CBD5E1" />
+    <circle cx="180" cy="94" r="7" fill="#CBD5E1" />
+
+    <!-- Address Bar with Lock -->
+    <rect x="340" y="79" width="600" height="30" rx="15" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+    <rect x="362" y="90" width="10" height="8" rx="2" fill="#2563EB" />
+    <path d="M364.5 90V88C364.5 86.6 365.6 85.5 367 85.5C368.4 85.5 369.5 86.6 369.5 88V90" stroke="#2563EB" stroke-width="1.6" />
+    <text x="384" y="99" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500">https://corporate-banking-portal.confidential</text>
+
+    <!-- NDA Pill -->
+    <rect x="1032" y="81" width="130" height="26" rx="13" fill="#DBEAFE" />
+    <text x="1097" y="98" text-anchor="middle" fill="#1D4ED8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.6">CONFIDENTIAL</text>
+
+    <!-- Banking Navbar inside Mockup -->
+    <g transform="translate(132, 146)">
+      <!-- Bank Emblem Icon -->
+      <rect x="0" y="0" width="38" height="38" rx="11" fill="#0F254E" />
+      <path d="M19 8L9 14H29L19 8Z" fill="#60A5FA" />
+      <rect x="11.5" y="16" width="2.8" height="10" rx="1" fill="#FFFFFF" />
+      <rect x="17.6" y="16" width="2.8" height="10" rx="1" fill="#FFFFFF" />
+      <rect x="23.7" y="16" width="2.8" height="10" rx="1" fill="#FFFFFF" />
+      <rect x="9.5" y="27.5" width="19" height="2.6" rx="1.3" fill="#93C5FD" />
+
+      <text x="50" y="17" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Lembaga Keuangan</text>
+      <text x="50" y="33" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500">Corporate Banking Portal</text>
+
+      <!-- Nav Skeleton Pills -->
+      <rect x="440" y="14" width="66" height="10" rx="5" fill="#E2E8F0" />
+      <rect x="524" y="14" width="76" height="10" rx="5" fill="#E2E8F0" />
+      <rect x="618" y="14" width="68" height="10" rx="5" fill="#E2E8F0" />
+      <rect x="704" y="14" width="78" height="10" rx="5" fill="#E2E8F0" />
+      <rect x="900" y="4" width="116" height="30" rx="15" fill="#2563EB" />
+      <text x="958" y="23" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">E-Banking</text>
+    </g>
+
+    <!-- Main Banking Hero Banner + SEO Audit Panel -->
+    <rect x="132" y="206" width="676" height="256" rx="22" fill="url(#heroCardGrad)" />
+    <!-- Subtle Geometric Accent Rings -->
+    <circle cx="744" cy="252" r="90" stroke="#60A5FA" stroke-opacity="0.22" stroke-width="2" />
+    <circle cx="744" cy="252" r="56" stroke="#93C5FD" stroke-opacity="0.24" stroke-width="2" />
+
+    <!-- Hero Copy Inside Mockup -->
+    <rect x="168" y="238" width="168" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.14" />
+    <text x="184" y="255" fill="#BAE6FD" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">DIGITAL BANKING</text>
+
+    <text x="168" y="302" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700">Trusted Financial Solutions</text>
+    <text x="168" y="336" fill="#E2E8F0" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">for Personal &amp; Corporate Clients</text>
+
+    <rect x="168" y="356" width="380" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.28" />
+    <rect x="168" y="374" width="290" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.2" />
+
+    <rect x="168" y="402" width="150" height="36" rx="18" fill="#FFFFFF" />
+    <text x="243" y="424" text-anchor="middle" fill="#0F254E" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700">Explore Products</text>
+    <rect x="332" y="402" width="146" height="36" rx="18" stroke="#93C5FD" stroke-opacity="0.6" stroke-width="1.5" />
+    <text x="405" y="424" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Customer Service</text>
+
+    <!-- Right SEO & Semantic HTML Highlights Panel -->
+    <rect x="832" y="206" width="316" height="256" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+    <text x="860" y="242" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">SEO &amp; Semantic Audit</text>
+    <text x="860" y="262" fill="#64748B" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500">Suitmedia Frontend Contribution</text>
+
+    <!-- Circular Score 1: SEO -->
+    <g transform="translate(866, 286)">
+      <circle cx="44" cy="44" r="36" stroke="#DBEAFE" stroke-width="8" />
+      <circle cx="44" cy="44" r="36" stroke="#2563EB" stroke-width="8" stroke-dasharray="214 226" stroke-linecap="round" transform="rotate(-90 44 44)" />
+      <text x="44" y="49" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800">98</text>
+      <text x="44" y="102" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">SEO Score</text>
+    </g>
+
+    <!-- Circular Score 2: Accessibility / Semantic -->
+    <g transform="translate(1014, 286)">
+      <circle cx="44" cy="44" r="36" stroke="#DCFCE7" stroke-width="8" />
+      <circle cx="44" cy="44" r="36" stroke="#16A34A" stroke-width="8" stroke-dasharray="224 226" stroke-linecap="round" transform="rotate(-90 44 44)" />
+      <text x="44" y="49" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800">100</text>
+      <text x="44" y="102" text-anchor="middle" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Semantic A11y</text>
+    </g>
+
+    <!-- Tag Chips inside Audit Panel -->
+    <rect x="860" y="410" width="122" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE" />
+    <text x="921" y="428" text-anchor="middle" fill="#1D4ED8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">&lt;main&gt; &lt;article&gt;</text>
+    <rect x="992" y="410" width="128" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE" />
+    <text x="1056" y="428" text-anchor="middle" fill="#1D4ED8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600">Meta &amp; Schema</text>
+
+    <!-- Bottom 3 Banking Service Cards -->
+    <g transform="translate(132, 486)">
+      <!-- Card 1 -->
+      <rect x="0" y="0" width="322" height="168" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+      <rect x="24" y="24" width="42" height="42" rx="12" fill="#DBEAFE" />
+      <path d="M45 35L35 41H55L45 35Z" fill="#2563EB" />
+      <rect x="37" y="43" width="16" height="8" rx="1.5" fill="#1D4ED8" />
+      <text x="24" y="94" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Savings &amp; Deposits</text>
+      <rect x="24" y="108" width="230" height="8" rx="4" fill="#CBD5E1" />
+      <rect x="24" y="124" width="180" height="8" rx="4" fill="#E2E8F0" />
+
+      <!-- Card 2 -->
+      <rect x="347" y="0" width="322" height="168" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+      <rect x="371" y="24" width="42" height="42" rx="12" fill="#DBEAFE" />
+      <rect x="381" y="36" width="22" height="16" rx="3" stroke="#2563EB" stroke-width="2.2" />
+      <line x1="381" y1="42" x2="403" y2="42" stroke="#2563EB" stroke-width="2" />
+      <text x="371" y="94" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Digital Banking</text>
+      <rect x="371" y="108" width="230" height="8" rx="4" fill="#CBD5E1" />
+      <rect x="371" y="124" width="165" height="8" rx="4" fill="#E2E8F0" />
+
+      <!-- Card 3 -->
+      <rect x="694" y="0" width="322" height="168" rx="20" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+      <rect x="718" y="24" width="42" height="42" rx="12" fill="#DBEAFE" />
+      <path d="M739 33L749 38V45C749 51 744.5 55.5 739 57C733.5 55.5 729 51 729 45V38L739 33Z" stroke="#2563EB" stroke-width="2.2" fill="none" />
+      <path d="M735 45L738 48L744 42" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="718" y="94" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">Corporate Financing</text>
+      <rect x="718" y="108" width="220" height="8" rx="4" fill="#CBD5E1" />
+      <rect x="718" y="124" width="175" height="8" rx="4" fill="#E2E8F0" />
+    </g>
+  </g>
+</svg>

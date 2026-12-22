@@ -5,10 +5,15 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { PROFILE, SOCIAL_LINKS } from "@/data/portfolio";
+import { pickText, UI_COPY } from "@/data/translations";
+import { useLanguage } from "@/components/LanguageProvider";
 import { EASE_EDITORIAL } from "@/components/MotionPrimitives";
 import { SocialIcon } from "@/components/SocialIcons";
 
 export function HeroSection() {
+  const { locale } = useLanguage();
+  const copy = UI_COPY[locale].hero;
+
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -36,7 +41,7 @@ export function HeroSection() {
         </motion.div>
 
         <div className="relative z-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
-          {/* Left Column: I'M RIDHO AF + CTA + Bottom Intro */}
+          {/* Left Column */}
           <div className="flex flex-col justify-between lg:col-span-4 lg:min-h-[430px]">
             <div>
               <motion.h1
@@ -45,7 +50,9 @@ export function HeroSection() {
                 transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
                 className="font-display text-5xl leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4rem]"
               >
-                <span className="block font-normal italic">I&rsquo;M</span>
+                <span className="block font-normal italic">
+                  {copy.greeting}
+                </span>
                 <span className="block font-bold italic uppercase mt-0.5">
                   {PROFILE.firstName}
                 </span>
@@ -62,7 +69,7 @@ export function HeroSection() {
                   href="#contact"
                   className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
-                  <span>Let&rsquo;s Discuss</span>
+                  <span>{copy.discussCta}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
 
@@ -74,7 +81,7 @@ export function HeroSection() {
                   className="group inline-flex items-center gap-2 rounded-full border editorial-hairline bg-surface/90 px-4 py-3 text-xs font-semibold text-ink backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface"
                 >
                   <Download className="h-3.5 w-3.5 text-accent" />
-                  <span>Resume</span>
+                  <span>{copy.resumeCta}</span>
                 </a>
               </motion.div>
             </div>
@@ -85,7 +92,7 @@ export function HeroSection() {
               transition={{ duration: 0.55, delay: 0.24, ease: EASE_EDITORIAL }}
               className="mt-8 max-w-xs font-secondary text-sm leading-relaxed text-ink-secondary lg:mt-16"
             >
-              {PROFILE.heroIntro}
+              {pickText(PROFILE.heroIntro, locale)}
             </motion.p>
           </div>
 
@@ -106,7 +113,6 @@ export function HeroSection() {
                 sizes="(max-width: 640px) 256px, (max-width: 1024px) 304px, 320px"
                 className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
-              {/* Soft bottom atmospheric blend */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#c9e2ff]/55 via-transparent to-transparent dark:from-[#080f1d]/70"
@@ -114,7 +120,7 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right Column: Follow Me + Stacked Display Role Title */}
+          {/* Right Column */}
           <div className="flex flex-col justify-between lg:col-span-4 lg:min-h-[430px] lg:items-end lg:text-right">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -123,7 +129,7 @@ export function HeroSection() {
               className="flex flex-col lg:items-end"
             >
               <p className="font-display text-sm font-semibold text-ink">
-                Follow Me
+                {copy.followMe}
               </p>
 
               <div className="mt-3 flex items-center gap-2">
@@ -144,7 +150,7 @@ export function HeroSection() {
               </div>
 
               <p className="mt-3.5 max-w-[240px] font-secondary text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                {PROFILE.heroTagline}
+                {pickText(PROFILE.heroTagline, locale)}
               </p>
             </motion.div>
 
@@ -154,10 +160,9 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.28, ease: EASE_EDITORIAL }}
               className="mt-8 lg:mt-16"
             >
-              <p className="font-display text-3xl font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.35rem]">
-                <span className="block">WEB</span>
-                <span className="block">DEVELOPER</span>
-                <span className="block text-accent">&amp; UI/UX</span>
+              <p className="font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[2.65rem]">
+                <span className="block text-ink">WEB</span>
+                <span className="block text-accent">DEVELOPER</span>
               </p>
             </motion.div>
           </div>
