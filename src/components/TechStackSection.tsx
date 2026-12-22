@@ -168,15 +168,17 @@ export function TechStackSection() {
       id="tech-stack"
       className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-8 sm:py-20 lg:px-10"
     >
-      <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
-        <div className="max-w-xl">
-          <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-            {copy.eyebrow}
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
-            {copy.heading}
-          </h2>
-          <p className="mt-2.5 font-secondary text-sm leading-relaxed text-ink-secondary sm:text-base">
+      <Reveal className="flex flex-col gap-6 mb-10">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <p className="font-secondary text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+              {copy.eyebrow}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-ink sm:text-4xl">
+              {copy.heading}
+            </h2>
+          </div>
+          <p className="max-w-md font-secondary text-sm leading-relaxed text-ink-secondary">
             {copy.subtitle}
           </p>
         </div>

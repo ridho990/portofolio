@@ -20,7 +20,7 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 28]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 24]);
   const watermarkX = useTransform(scrollYProgress, [0, 1], [0, -32]);
 
   return (
@@ -30,19 +30,19 @@ export function HeroSection() {
       className="mx-auto w-full max-w-6xl px-4 pt-5 pb-10 sm:px-8 lg:px-10"
     >
       {/* Signature Full-Bleed Rounded Editorial Hero Card */}
-      <div className="sky-wash-bottom relative overflow-hidden rounded-[2rem] border editorial-hairline px-6 pt-10 pb-8 shadow-[0_24px_60px_-28px_rgba(37,99,235,0.22)] sm:px-10 sm:pt-12 sm:pb-10 lg:px-12 lg:pt-14 lg:pb-12">
-        {/* Oversized Atmospheric Watermark Typography */}
+      <div className="sky-wash-bottom relative overflow-hidden rounded-[2rem] border editorial-hairline px-6 pt-10 pb-0 shadow-[0_24px_60px_-28px_rgba(37,99,235,0.22)] sm:px-10 sm:pt-12 lg:px-12 lg:pt-14">
+        {/* Oversized Atmospheric Watermark Typography behind cutout portrait */}
         <motion.div
           style={{ x: watermarkX }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 select-none overflow-hidden whitespace-nowrap text-center font-display text-[5.5rem] font-extrabold uppercase tracking-[0.04em] text-ink/[0.045] dark:text-white/[0.045] sm:text-[8.5rem] lg:text-[10.5rem]"
+          className="pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 select-none overflow-hidden whitespace-nowrap text-center font-display text-[5.5rem] font-extrabold uppercase tracking-[0.04em] text-ink/[0.045] dark:text-white/[0.05] sm:text-[8.5rem] lg:text-[10.5rem]"
         >
           RIDHO &nbsp; DEVELOPER
         </motion.div>
 
-        <div className="relative z-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
+        <div className="relative z-10 grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-4">
           {/* Left Column */}
-          <div className="flex flex-col justify-between lg:col-span-4 lg:min-h-[430px]">
+          <div className="flex flex-col justify-between pb-2 lg:col-span-4 lg:min-h-[450px] lg:pb-12">
             <div>
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
@@ -96,32 +96,28 @@ export function HeroSection() {
             </motion.p>
           </div>
 
-          {/* Center Column: Studio Portrait */}
-          <div className="flex justify-center lg:col-span-4">
+          {/* Center Column: Frameless Cutout Portrait seated flush at bottom */}
+          <div className="order-last flex items-end justify-center self-end lg:order-none lg:col-span-4">
             <motion.div
               style={{ y: portraitY }}
-              initial={{ opacity: 0, scale: 0.94, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: EASE_EDITORIAL }}
-              className="group relative aspect-[4/4.6] w-64 overflow-hidden rounded-[2rem] border-4 border-white/80 bg-subtle shadow-[0_28px_54px_-18px_rgba(37,99,235,0.32)] dark:border-slate-800/80 sm:w-76 lg:w-full lg:max-w-[315px]"
+              initial={{ opacity: 0, y: 28, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.72, delay: 0.08, ease: EASE_EDITORIAL }}
+              className="group relative -mb-1 aspect-[307/471] w-[240px] select-none sm:w-[290px] lg:w-[325px]"
             >
               <Image
                 src={PROFILE.avatar}
                 alt={`Portrait of ${PROFILE.name}`}
                 fill
                 priority
-                sizes="(max-width: 640px) 256px, (max-width: 1024px) 304px, 320px"
-                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#c9e2ff]/55 via-transparent to-transparent dark:from-[#080f1d]/70"
+                sizes="(max-width: 640px) 240px, (max-width: 1024px) 290px, 325px"
+                className="object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,23,42,0.16)] transition-transform duration-700 ease-out origin-bottom group-hover:scale-[1.03]"
               />
             </motion.div>
           </div>
 
           {/* Right Column */}
-          <div className="flex flex-col justify-between lg:col-span-4 lg:min-h-[430px] lg:items-end lg:text-right">
+          <div className="flex flex-col justify-between pb-2 lg:col-span-4 lg:min-h-[450px] lg:items-end lg:pb-12 lg:text-right">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}

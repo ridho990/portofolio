@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Calendar, GraduationCap, MapPin, Trophy } from "lucide-react";
 import { EDUCATION } from "@/data/portfolio";
@@ -37,12 +38,25 @@ export function EducationSection() {
           >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
-                <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.55)]"
-                  aria-hidden="true"
-                >
-                  <GraduationCap className="h-6 w-6" />
-                </span>
+                {edu.logo ? (
+                  <span className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border editorial-hairline bg-white p-1.5 shadow-sm sm:h-16 sm:w-16">
+                    <Image
+                      src={edu.logo}
+                      alt={edu.logoAlt ?? pickText(edu.institution, locale)}
+                      width={64}
+                      height={64}
+                      loading="eager"
+                      className="h-full w-full object-contain"
+                    />
+                  </span>
+                ) : (
+                  <span
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.55)] sm:h-14 sm:w-14"
+                    aria-hidden="true"
+                  >
+                    <GraduationCap className="h-6 w-6" />
+                  </span>
+                )}
 
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
