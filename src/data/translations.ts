@@ -155,6 +155,7 @@ export const UI_COPY: Record<
       associatedWith: "Associated with",
       categories: {
         All: "All",
+        Mobile: "Mobile App",
         Industry: "Industry",
         Redesign: "Redesign",
         Cloning: "Cloning",
@@ -257,6 +258,7 @@ export const UI_COPY: Record<
       associatedWith: "Terkait dengan",
       categories: {
         All: "Semua",
+        Mobile: "Aplikasi Mobile",
         Industry: "Industri",
         Redesign: "Redesign",
         Cloning: "Cloning",

@@ -35,6 +35,7 @@ export function ProjectsSection() {
   const categoryCounts = useMemo(() => {
     const counts: Record<ProjectCategory, number> = {
       All: PROJECTS.length,
+      Mobile: 0,
       Industry: 0,
       Redesign: 0,
       Cloning: 0,
@@ -147,6 +148,7 @@ export function ProjectsSection() {
             {filteredProjects.map((project) => {
               const titleText = pickText(project.title, locale);
               const isContainLight = project.imageFit === "contain-light";
+              const isContainBlue = project.imageFit === "contain-blue";
               return (
                 <motion.article
                   key={project.id}
@@ -160,7 +162,11 @@ export function ProjectsSection() {
                     y: { duration: 0.35, ease: EASE_EDITORIAL },
                   }}
                   className={`group relative aspect-[16/11] overflow-hidden rounded-3xl border editorial-hairline shadow-[0_14px_34px_-16px_rgba(15,23,42,0.28)] transition-transform duration-300 hover:-translate-y-1 ${
-                    isContainLight ? "bg-white" : "bg-slate-900"
+                    isContainLight
+                      ? "bg-white"
+                      : isContainBlue
+                        ? "bg-[#0a62c9]"
+                        : "bg-slate-900"
                   }`}
                 >
                   {/* Project Image */}
@@ -171,7 +177,7 @@ export function ProjectsSection() {
                     loading="eager"
                     sizes="(max-width: 768px) 100vw, 540px"
                     className={`transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
-                      isContainLight
+                      isContainLight || isContainBlue
                         ? "object-contain px-10 pt-12 pb-24"
                         : "object-cover object-top"
                     }`}
@@ -315,7 +321,9 @@ export function ProjectsSection() {
                   className={`relative h-48 w-full overflow-hidden rounded-2xl border editorial-hairline sm:h-64 ${
                     selectedProject.imageFit === "contain-light"
                       ? "bg-white"
-                      : "bg-tinted"
+                      : selectedProject.imageFit === "contain-blue"
+                        ? "bg-[#0a62c9]"
+                        : "bg-tinted"
                   }`}
                 >
                   <Image
@@ -325,7 +333,8 @@ export function ProjectsSection() {
                     loading="eager"
                     sizes="(max-width: 768px) 100vw, 672px"
                     className={
-                      selectedProject.imageFit === "contain-light"
+                      selectedProject.imageFit === "contain-light" ||
+                      selectedProject.imageFit === "contain-blue"
                         ? "object-contain p-6"
                         : "object-cover object-top"
                     }

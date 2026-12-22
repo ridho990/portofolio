@@ -17,6 +17,7 @@ import {
   siNuxt,
   siPhp,
   siReact,
+  siScrumalliance,
   siTailwindcss,
   siTypescript,
   siVercel,
@@ -59,6 +60,7 @@ const BRAND_LOGOS: Record<string, BrandLogoSpec> = {
   git: { icon: siGit, brandColor: "#F05032" },
   github: { icon: siGithub, adaptInk: true },
   vercel: { icon: siVercel, adaptInk: true },
+  scrum: { icon: siScrumalliance, brandColor: "#009FDA" },
 };
 
 function FigmaLogo() {

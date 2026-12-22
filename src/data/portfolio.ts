@@ -2,6 +2,7 @@ import type { LocalizedText } from "@/data/translations";
 
 export type ProjectCategory =
   | "All"
+  | "Mobile"
   | "Industry"
   | "Redesign"
   | "Cloning"
@@ -82,7 +83,7 @@ export interface ProjectItem {
   description: LocalizedText;
   image: string;
   imageAlt: string;
-  imageFit?: "cover" | "contain-light";
+  imageFit?: "cover" | "contain-light" | "contain-blue";
   url?: string;
   confidential?: boolean;
   stack: string[];
@@ -328,6 +329,14 @@ export const TECH_STACK_ROW_2: TechItem[] = [
     color: "#0F172A",
     short: "VC",
   },
+  {
+    id: "scrum",
+    name: "Scrum",
+    category: "Tools",
+    level: "Agile Workflow",
+    color: "#009FDA",
+    short: "SC",
+  },
 ];
 
 export const EXPERIENCE_CATEGORIES: ExperienceCategory[] = [
@@ -497,6 +506,7 @@ export const EDUCATION: EducationItem[] = [
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "All",
+  "Mobile",
   "Industry",
   "Redesign",
   "Cloning",
@@ -507,8 +517,33 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "emtekedu-imde",
+    id: "lamban-bahasa",
     index: "01",
+    title: {
+      en: "Lamban Bahasa — Lampung Dictionary App",
+      id: "Lamban Bahasa — Kamus Bahasa Lampung",
+    },
+    year: "2025",
+    period: { en: "Aug 2024 — Mar 2025", id: "Agt 2024 — Mar 2025" },
+    category: "Mobile",
+    typeLabel: {
+      en: "Mobile App · React Native",
+      id: "Aplikasi Mobile · React Native",
+    },
+    organization: "Universitas Lampung",
+    description: {
+      en: "Lamban Bahasa is a Lampung language dictionary mobile application developed to help users learn and translate vocabulary between Lampung and Indonesian. Built with React Native featuring a clean, approachable interface and community-based vocabulary contributions to support the preservation of Lampung language and culture.",
+      id: "Lamban Bahasa merupakan aplikasi kamus Bahasa Lampung yang dikembangkan untuk membantu pengguna mempelajari dan menerjemahkan kosakata Bahasa Lampung ke Bahasa Indonesia maupun sebaliknya. Aplikasi ini dirancang menggunakan React Native dengan antarmuka yang sederhana, mudah digunakan, serta mendukung pelestarian bahasa dan budaya Lampung.",
+    },
+    image: "/images/lamban-bahasa.jpg",
+    imageAlt: "Lamban Bahasa — Lampung Dictionary App icon",
+    imageFit: "contain-blue",
+    url: "https://play.google.com/store/apps/details?id=com.lambanbahasa.kamus",
+    stack: ["React Native", "React Native Expo", "UI/UX", "SDLC"],
+  },
+  {
+    id: "emtekedu-imde",
+    index: "02",
     title: "EmtekEdu — Institut Media Digital EMTEK (IMDE)",
     year: "2024",
     period: { en: "Mar 2024 — Jun 2024", id: "Mar 2024 — Jun 2024" },
@@ -527,7 +562,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "banking-corporate-portal",
-    index: "02",
+    index: "03",
     title: {
       en: "Financial Institution (Banking Portal)",
       id: "Lembaga Keuangan (Bank)",
@@ -549,7 +584,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "cloning-miro",
-    index: "03",
+    index: "04",
     title: "Cloning Miro Website",
     year: "2023",
     category: "Cloning",
@@ -565,7 +600,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ft-unila-login",
-    index: "04",
+    index: "05",
     title: "Redesign Website FT Unila (With Login)",
     year: "2023",
     category: "Redesign",
@@ -581,7 +616,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ft-unila",
-    index: "05",
+    index: "06",
     title: "Redesign Website FT Unila",
     year: "2023",
     category: "Redesign",
@@ -597,7 +632,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "slicing-figma-two",
-    index: "06",
+    index: "07",
     title: "Slicing Figma Two",
     year: "2023",
     category: "Slicing",
@@ -614,7 +649,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "tribute-website",
-    index: "07",
+    index: "08",
     title: "Tribute Website",
     year: "2023",
     category: "Submission",
@@ -631,7 +666,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "documentation-website",
-    index: "08",
+    index: "09",
     title: "Documentation Website",
     year: "2023",
     category: "Submission",
@@ -647,7 +682,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "carefood-uiux",
-    index: "09",
+    index: "10",
     title: "Carefood",
     year: "2023",
     category: "UI/UX",
@@ -664,7 +699,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "slicing-figma-one",
-    index: "10",
+    index: "11",
     title: "Slicing Figma One",
     year: "2022",
     category: "Slicing",
@@ -680,7 +715,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bookshelf-apps",
-    index: "11",
+    index: "12",
     title: "Bookshelf Apps",
     year: "2021",
     category: "Submission",
@@ -696,7 +731,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "my-first-website",
-    index: "12",
+    index: "13",
     title: "My First Website",
     year: "2021",
     category: "Submission",
