@@ -129,7 +129,7 @@ export function ExperienceSection() {
                           : EXPERIENCES.find((e) => e.category === category);
                       if (firstMatch) setExpandedId(firstMatch.id);
                     }}
-                    className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm ${
+                    className={`relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
                       isActive
                         ? "text-white"
                         : "text-ink-secondary hover:text-ink"
@@ -142,10 +142,10 @@ export function ExperienceSection() {
                         className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
                       />
                     )}
-                    <span className="relative z-10 flex items-center gap-1.5">
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
                       <span>{copy.categories[category]}</span>
                       <span
-                        className={`font-secondary text-[11px] tabular-nums ${
+                        className={`font-secondary text-[11px] leading-none tabular-nums ${
                           isActive ? "opacity-85" : "text-ink-muted"
                         }`}
                       >

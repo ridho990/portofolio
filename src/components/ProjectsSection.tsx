@@ -1,9 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowUpRight, Building2, Eye, Lock, Monitor, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  Lock,
+  Monitor,
+  X,
+} from "lucide-react";
 import {
   PROJECT_CATEGORIES,
   PROJECTS,
@@ -18,11 +27,15 @@ import {
   SPRING_SNAPPY,
 } from "@/components/MotionPrimitives";
 
+const PROJECTS_PER_PAGE = 6;
+
 export function ProjectsSection() {
   const { locale } = useLanguage();
   const copy = UI_COPY[locale].projects;
 
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
   );
@@ -31,6 +44,23 @@ export function ProjectsSection() {
     if (activeCategory === "All") return PROJECTS;
     return PROJECTS.filter((project) => project.category === activeCategory);
   }, [activeCategory]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / PROJECTS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PROJECTS_PER_PAGE;
+  const paginatedProjects = useMemo(
+    () => filteredProjects.slice(startIndex, startIndex + PROJECTS_PER_PAGE),
+    [filteredProjects, startIndex]
+  );
+
+  const rangeStart = filteredProjects.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(
+    startIndex + PROJECTS_PER_PAGE,
+    filteredProjects.length
+  );
 
   const categoryCounts = useMemo(() => {
     const counts: Record<ProjectCategory, number> = {
@@ -48,6 +78,25 @@ export function ProjectsSection() {
     }
     return counts;
   }, []);
+
+  const handleCategoryChange = (category: ProjectCategory) => {
+    setActiveCategory(category);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page: number) => {
+    const clamped = Math.max(1, Math.min(page, totalPages));
+    if (clamped === safePage) return;
+    setCurrentPage(clamped);
+
+    const el = sectionRef.current;
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 0 || rect.top > window.innerHeight * 0.5) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -70,6 +119,7 @@ export function ProjectsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8 lg:px-10"
     >
@@ -107,8 +157,8 @@ export function ProjectsSection() {
                       role="tab"
                       type="button"
                       aria-selected={isActive}
-                      onClick={() => setActiveCategory(category)}
-                      className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors duration-200 cursor-pointer sm:text-sm ${
+                      onClick={() => handleCategoryChange(category)}
+                      className={`relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
                         isActive
                           ? "text-white"
                           : "text-ink-secondary hover:text-ink"
@@ -121,10 +171,10 @@ export function ProjectsSection() {
                           className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
                         />
                       )}
-                      <span className="relative z-10 flex items-center gap-1.5">
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>{copy.categories[category]}</span>
                         <span
-                          className={`font-secondary text-[11px] tabular-nums ${
+                          className={`font-secondary text-[11px] leading-none tabular-nums ${
                             isActive ? "opacity-85" : "text-ink-muted"
                           }`}
                         >
@@ -139,29 +189,31 @@ export function ProjectsSection() {
           </LayoutGroup>
         </Reveal>
 
-        {/* Reference-Style 2-Column Visual Showcase Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-6 md:grid-cols-2"
-        >
-          <AnimatePresence mode="popLayout" initial={false}>
-            {filteredProjects.map((project) => {
+        {/* Responsive Grid: 1 col mobile, 2 cols tablet, 3 cols laptop/desktop */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${activeCategory}-${safePage}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+          >
+            {paginatedProjects.map((project, idx) => {
               const titleText = pickText(project.title, locale);
               const isContainLight = project.imageFit === "contain-light";
               const isContainBlue = project.imageFit === "contain-blue";
               return (
                 <motion.article
                   key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 20, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -12, scale: 0.97 }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    layout: { duration: 0.35, ease: EASE_EDITORIAL },
-                    opacity: { duration: 0.25 },
-                    y: { duration: 0.35, ease: EASE_EDITORIAL },
+                    duration: 0.32,
+                    delay: idx * 0.04,
+                    ease: EASE_EDITORIAL,
                   }}
-                  className={`group relative aspect-[16/11] overflow-hidden rounded-3xl border editorial-hairline shadow-[0_14px_34px_-16px_rgba(15,23,42,0.28)] transition-transform duration-300 hover:-translate-y-1 ${
+                  className={`group relative aspect-[16/11] overflow-hidden rounded-3xl border editorial-hairline shadow-[0_14px_34px_-16px_rgba(15,23,42,0.28)] transition-transform duration-300 hover:-translate-y-1 lg:aspect-[4/3] ${
                     isContainLight
                       ? "bg-white"
                       : isContainBlue
@@ -175,10 +227,10 @@ export function ProjectsSection() {
                     alt={project.imageAlt}
                     fill
                     loading="eager"
-                    sizes="(max-width: 768px) 100vw, 540px"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className={`transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
                       isContainLight || isContainBlue
-                        ? "object-contain px-10 pt-12 pb-24"
+                        ? "object-contain px-8 pt-12 pb-22 lg:px-7 lg:pt-11 lg:pb-20"
                         : "object-cover object-top"
                     }`}
                   />
@@ -186,12 +238,12 @@ export function ProjectsSection() {
                   {/* Bottom Dark Editorial Vignette */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/35 to-slate-950/10 transition-opacity duration-300 group-hover:from-slate-950/95"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/92 via-slate-950/38 to-slate-950/12 transition-opacity duration-300 group-hover:from-slate-950/95"
                   />
 
                   {/* Top Action Bar */}
-                  <div className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2 sm:inset-x-4 sm:top-4">
-                    <span className="max-w-[56%] truncate whitespace-nowrap rounded-full bg-slate-950/68 px-3 py-1 font-secondary text-[11px] font-medium tabular-nums text-white/95 backdrop-blur-md">
+                  <div className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
+                    <span className="max-w-[52%] truncate whitespace-nowrap rounded-full bg-slate-950/68 px-2.5 py-1 font-secondary text-[10.5px] font-medium tabular-nums text-white/95 backdrop-blur-md">
                       {project.index} &middot;{" "}
                       {pickText(project.typeLabel, locale)}
                     </span>
@@ -202,9 +254,9 @@ export function ProjectsSection() {
                         type="button"
                         onClick={() => setSelectedProject(project)}
                         aria-label={`${copy.preview} ${titleText}`}
-                        className="inline-flex items-center gap-1 rounded-full bg-white/92 px-3 py-1.5 font-display text-xs font-semibold text-slate-900 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-accent hover:text-white cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full bg-white/92 px-2.5 py-1.5 font-display text-[11px] font-semibold leading-none text-slate-900 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-accent hover:text-white cursor-pointer"
                       >
-                        <Eye className="h-3.5 w-3.5" />
+                        <Eye className="h-3 w-3" />
                         <span>{copy.preview}</span>
                       </button>
 
@@ -215,17 +267,17 @@ export function ProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${copy.openLive}: ${titleText}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-white/92 text-slate-900 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-accent hover:text-white"
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/92 text-slate-900 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-accent hover:text-white"
                         >
-                          <ArrowUpRight className="h-4 w-4" />
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       ) : (
                         <span
                           title={copy.confidentialLabel}
                           aria-label={copy.confidentialLabel}
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/70 text-white/90 shadow-sm backdrop-blur-md"
+                          className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-950/70 text-white/90 shadow-sm backdrop-blur-md"
                         >
-                          <Lock className="h-3.5 w-3.5" />
+                          <Lock className="h-3 w-3" />
                         </span>
                       )}
                     </div>
@@ -235,27 +287,30 @@ export function ProjectsSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="absolute inset-x-0 bottom-0 z-10 flex flex-col p-5 text-left sm:p-6 cursor-pointer focus-visible:outline-none"
+                    title={titleText}
+                    className="absolute inset-x-0 bottom-0 z-10 flex flex-col p-4 text-left sm:p-5 lg:p-4 cursor-pointer focus-visible:outline-none"
                   >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-sky-200 sm:text-xl">
+                    <div className="flex items-end justify-between gap-3">
+                      <h3 className="line-clamp-2 font-display text-base font-bold leading-snug tracking-tight text-white transition-colors group-hover:text-sky-200 sm:text-lg lg:text-[1.02rem]">
                         {titleText}
                       </h3>
-                      <span className="shrink-0 font-display text-sm font-semibold tabular-nums text-white/90">
+                      <span className="shrink-0 font-display text-xs font-semibold tabular-nums text-white/90 sm:text-sm">
                         {project.year}
                       </span>
                     </div>
 
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2 font-secondary text-xs text-slate-200/90">
-                      <span>{project.stack.slice(0, 3).join(", ")}</span>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 font-secondary text-[11px] text-slate-200/90 sm:text-xs">
+                      <span className="truncate">
+                        {project.stack.slice(0, 3).join(", ")}
+                      </span>
                       {project.confidential && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
                           <Lock className="h-2.5 w-2.5" />
                           NDA
                         </span>
                       )}
                       {project.note && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
                           <Monitor className="h-2.5 w-2.5" />
                           {project.note}
                         </span>
@@ -265,8 +320,90 @@ export function ProjectsSection() {
                 </motion.article>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Range summary & Pagination Controls */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t editorial-hairline pt-6 sm:flex-row">
+          <p
+            id="projects-pagination-summary"
+            className="font-secondary text-xs text-ink-secondary tabular-nums sm:text-sm"
+          >
+            {copy.showingLabel}{" "}
+            <span className="font-semibold text-ink">
+              {rangeStart}&ndash;{rangeEnd}
+            </span>{" "}
+            {copy.ofLabel}{" "}
+            <span className="font-semibold text-ink">
+              {filteredProjects.length}
+            </span>{" "}
+            {copy.projectsUnit}
+          </p>
+
+          {totalPages > 1 && (
+            <LayoutGroup id="project-pagination">
+              <nav
+                id="projects-pagination"
+                aria-label="Projects pagination"
+                className="inline-flex items-center gap-1 rounded-full border editorial-hairline bg-surface/92 p-1.5 backdrop-blur-sm"
+              >
+                <button
+                  id="pagination-prev"
+                  type="button"
+                  disabled={safePage === 1}
+                  onClick={() => handlePageChange(safePage - 1)}
+                  aria-label={copy.prevPage}
+                  className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  <span className="hidden sm:inline">{copy.prevPage}</span>
+                </button>
+
+                <div className="flex items-center gap-1">
+                  {Array.from({ length: totalPages }, (_, index) => {
+                    const page = index + 1;
+                    const isActive = page === safePage;
+                    return (
+                      <button
+                        key={page}
+                        id={`pagination-page-${page}`}
+                        type="button"
+                        onClick={() => handlePageChange(page)}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-semibold leading-none tabular-nums transition-colors duration-200 cursor-pointer sm:h-9 sm:w-9 sm:text-sm ${
+                          isActive
+                            ? "text-white"
+                            : "text-ink-secondary hover:text-ink"
+                        }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="active-page-pill"
+                            transition={SPRING_SNAPPY}
+                            className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">{page}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  id="pagination-next"
+                  type="button"
+                  disabled={safePage === totalPages}
+                  onClick={() => handlePageChange(safePage + 1)}
+                  aria-label={copy.nextPage}
+                  className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
+                >
+                  <span className="hidden sm:inline">{copy.nextPage}</span>
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </nav>
+            </LayoutGroup>
+          )}
+        </div>
       </div>
 
       {/* Interactive Quick Preview Modal */}

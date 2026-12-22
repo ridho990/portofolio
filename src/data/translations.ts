@@ -61,6 +61,11 @@ export const UI_COPY: Record<
       confidentialLabel: string;
       confidentialNote: string;
       associatedWith: string;
+      showingLabel: string;
+      ofLabel: string;
+      projectsUnit: string;
+      prevPage: string;
+      nextPage: string;
       categories: Record<ProjectCategory, string>;
     };
     contact: {
@@ -153,6 +158,11 @@ export const UI_COPY: Record<
       confidentialLabel: "Confidential (NDA)",
       confidentialNote: "Private client project — live URL restricted under NDA.",
       associatedWith: "Associated with",
+      showingLabel: "Showing",
+      ofLabel: "of",
+      projectsUnit: "projects",
+      prevPage: "Prev",
+      nextPage: "Next",
       categories: {
         All: "All",
         Mobile: "Mobile App",
@@ -256,6 +266,11 @@ export const UI_COPY: Record<
       confidentialLabel: "Rahasia (NDA)",
       confidentialNote: "Proyek klien bersifat rahasia (NDA) — tautan publik tidak ditampilkan.",
       associatedWith: "Terkait dengan",
+      showingLabel: "Menampilkan",
+      ofLabel: "dari",
+      projectsUnit: "proyek",
+      prevPage: "Sebelumnya",
+      nextPage: "Berikutnya",
       categories: {
         All: "Semua",
         Mobile: "Aplikasi Mobile",

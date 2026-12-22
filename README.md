@@ -1,27 +1,30 @@
-# Portofolio — Ridho Ahmad Fauzi (Ridho AF)
+# Portofolio — Ridho Ahmad Fauzi
 
-Personal portfolio website rewritten with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
+Website portofolio pribadi untuk menampilkan profil, latar belakang pendidikan, pengalaman, tech stack, dan daftar proyek yang pernah saya kerjakan.
 
-## Features
+## Tech Stack
 
-- Modern Light Editorial aesthetic with seamless **Light / Dark mode** toggle and zero-flash persistence
-- Sticky glassmorphic navigation bar with scroll progress bar and scroll-spy active indicator
-- Staggered editorial entrances and scroll-linked portrait depth in the Hero section
-- Filterable **Featured Work** showcase with spring-animated transitions and interactive **Quick Preview** modal
-- Interactive **Contact** section with one-click email copy and validated message composer
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion
 
-## Getting Started
+## Menjalankan di Lokal
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Buka `http://localhost:3000` di browser.
 
-## Production Build
+## Build Produksi
 
 ```bash
 npm run build
 npm run start
 ```
+
+## Update Konten
+
+Semua data profil, pendidikan, pengalaman, tech stack, dan proyek ada di `src/data/portfolio.ts` (label antarmuka EN/ID ada di `src/data/translations.ts`). Untuk menambah gambar proyek, simpan file ke folder `public/images/`.
