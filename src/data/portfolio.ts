@@ -601,7 +601,7 @@ export const PROJECTS: ProjectItem[] = [
       en: "Nutrify is a food recommendation website developed as a capstone project for the MSIB Batch 5 program with Dicoding. It provides nutritional information and helps users manage their daily intake of calories, carbohydrates, protein, and fat. Served as Project Manager and Developer using React.js, TypeScript, and Express.js—managing task distribution, MVP prioritization, UI design, and frontend development. Completed before the deadline and recognized as the Best Capstone Project among 100 teams.",
       id: "Nutrify adalah website rekomendasi makanan yang dikembangkan sebagai capstone project program MSIB Batch 5 bersama Dicoding. Aplikasi ini menyediakan informasi nutrisi dan membantu pengguna mengelola asupan harian kalori, karbohidrat, protein, dan lemak. Berperan sebagai Project Manager sekaligus Developer menggunakan React.js, TypeScript, dan Express.js—mengatur distribusi tugas, prioritas MVP, desain UI, dan pengembangan frontend. Selesai sebelum tenggat dan meraih penghargaan Best Capstone Project dari 100 tim.",
     },
-    image: "/images/nutrify.jpeg",
+    image: "/images/nutrify.png",
     imageAlt: "Nutrify food recommendation website showcase",
     stack: ["React.js", "TypeScript", "Express.js", "Project Management"],
     note: "Best Capstone",
