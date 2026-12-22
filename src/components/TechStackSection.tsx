@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { LayoutGroup, motion } from "framer-motion";
 import { PenTool } from "lucide-react";
 import {
   siBootstrap,
@@ -33,7 +32,7 @@ import {
 } from "@/data/portfolio";
 import { UI_COPY } from "@/data/translations";
 import { useLanguage } from "@/components/LanguageProvider";
-import { Reveal, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { Reveal, SlidingPillTrack } from "@/components/MotionPrimitives";
 
 interface BrandLogoSpec {
   icon: SimpleIcon;
@@ -184,45 +183,39 @@ export function TechStackSection() {
         </div>
 
         {/* Single-row sleek pill bar (horizontally scrollable on narrow mobile) */}
-        <LayoutGroup id="tech-filters">
-          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
-            <div
-              role="tablist"
-              aria-label="Highlight tech stack by category"
-              className="inline-flex w-max flex-nowrap items-center gap-1"
-            >
-              {TECH_CATEGORIES.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    id={`tech-filter-${category.toLowerCase()}`}
-                    role="tab"
-                    type="button"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(category)}
-                    className={`relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
-                      isActive
-                        ? "text-white"
-                        : "text-ink-secondary hover:text-ink"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-tech-pill"
-                        transition={SPRING_SNAPPY}
-                        className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                      />
-                    )}
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      {copy.categories[category]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </LayoutGroup>
+        <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
+          <SlidingPillTrack
+            activeKey={activeCategory}
+            layoutKey={locale}
+            role="tablist"
+            aria-label="Highlight tech stack by category"
+            className="inline-flex w-max flex-nowrap items-center gap-1"
+          >
+            {TECH_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  id={`tech-filter-${category.toLowerCase()}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  data-pill-active={isActive ? "true" : undefined}
+                  onClick={() => setActiveCategory(category)}
+                  className={`relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
+                    isActive
+                      ? "text-white"
+                      : "text-ink-secondary hover:text-ink"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    {copy.categories[category]}
+                  </span>
+                </button>
+              );
+            })}
+          </SlidingPillTrack>
+        </div>
       </Reveal>
 
       {/* Dual-Row Seamless Animated Marquee */}
