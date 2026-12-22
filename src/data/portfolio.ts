@@ -644,8 +644,48 @@ export const PROJECTS: ProjectItem[] = [
     stack: ["Figma", "HTML5", "Tailwind CSS", "JavaScript", "Webpack"],
   },
   {
-    id: "cloning-miro",
+    id: "bookshelf-apps-msib",
     index: "07",
+    title: "Bookshelf Apps",
+    year: "2023",
+    category: "Submission",
+    typeLabel: {
+      en: "Submission · MSIB Batch 5",
+      id: "Submission · MSIB Batch 5",
+    },
+    organization: "Dicoding Indonesia (MSIB Batch 5)",
+    description: {
+      en: "A reading list management web app built as a 2023 MSIB Dicoding submission. Allows users to add, edit, delete, search, and toggle reading status between unread and finished shelves.",
+      id: "Website submission MSIB Dicoding 2023 yang menyediakan fitur menyimpan buku bacaan. Pengguna dapat menambahkan, mengedit, menghapus, mengubah status baca buku (belum dibaca / selesai dibaca), dan mencari buku.",
+    },
+    image: "/images/bookshelf-apps-2023.jpg",
+    imageAlt: "Bookshelf Apps MSIB 2023 hero screenshot",
+    url: "https://ridho990.github.io/bookshelf-apps/",
+    stack: ["Figma", "HTML5", "CSS3", "JavaScript"],
+  },
+  {
+    id: "wisata-bali",
+    index: "08",
+    title: "Wisata Bali",
+    year: "2023",
+    category: "Submission",
+    typeLabel: {
+      en: "Submission · MSIB Batch 5",
+      id: "Submission · MSIB Batch 5",
+    },
+    organization: "Dicoding Indonesia (MSIB Batch 5)",
+    description: {
+      en: "A tourism information website built as a 2023 MSIB Dicoding submission, providing comprehensive details about destinations, culture, activities, galleries, and testimonials across Bali.",
+      id: "Situs web submission MSIB Dicoding 2023 yang menyediakan informasi komprehensif tentang berbagai tujuan wisata, budaya, kegiatan, galeri, dan testimoni di Bali bagi para pelancong dan wisatawan.",
+    },
+    image: "/images/wisata-bali.jpg",
+    imageAlt: "Wisata Bali tourism website hero screenshot",
+    url: "https://ridho990.github.io/Wisata-Bali/",
+    stack: ["Figma", "HTML5", "CSS3", "JavaScript"],
+  },
+  {
+    id: "cloning-miro",
+    index: "09",
     title: "Cloning Miro Website",
     year: "2023",
     category: "Cloning",
@@ -661,7 +701,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ft-unila-login",
-    index: "08",
+    index: "10",
     title: "Redesign Website FT Unila (With Login)",
     year: "2023",
     category: "Redesign",
@@ -677,7 +717,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "ft-unila",
-    index: "09",
+    index: "11",
     title: "Redesign Website FT Unila",
     year: "2023",
     category: "Redesign",
@@ -693,7 +733,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "slicing-figma-two",
-    index: "10",
+    index: "12",
     title: "Slicing Figma Two",
     year: "2023",
     category: "Slicing",
@@ -710,7 +750,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "tribute-website",
-    index: "11",
+    index: "13",
     title: "Tribute Website",
     year: "2023",
     category: "Submission",
@@ -727,7 +767,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "documentation-website",
-    index: "12",
+    index: "14",
     title: "Documentation Website",
     year: "2023",
     category: "Submission",
@@ -743,7 +783,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "carefood-uiux",
-    index: "13",
+    index: "15",
     title: "Carefood",
     year: "2023",
     category: "UI/UX",
@@ -760,7 +800,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "slicing-figma-one",
-    index: "14",
+    index: "16",
     title: "Slicing Figma One",
     year: "2022",
     category: "Slicing",
@@ -776,7 +816,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "bookshelf-apps",
-    index: "15",
+    index: "17",
     title: "Bookshelf Apps",
     year: "2021",
     category: "Submission",
@@ -792,7 +832,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "my-first-website",
-    index: "16",
+    index: "18",
     title: "My First Website",
     year: "2021",
     category: "Submission",
