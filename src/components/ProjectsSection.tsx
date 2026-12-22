@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Building2,
@@ -24,7 +24,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import {
   EASE_EDITORIAL,
   Reveal,
-  SPRING_SNAPPY,
+  SlidingPillTrack,
 } from "@/components/MotionPrimitives";
 
 const PROJECTS_PER_PAGE = 6;
@@ -141,52 +141,46 @@ export function ProjectsSection() {
           </div>
 
           {/* Single-row sleek pill bar (horizontally scrollable on narrow mobile) */}
-          <LayoutGroup id="project-filters">
-            <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-surface/92 p-1.5 backdrop-blur-sm sm:w-fit">
-              <div
-                role="tablist"
-                aria-label="Filter projects by category"
-                className="inline-flex w-max flex-nowrap items-center gap-1"
-              >
-                {PROJECT_CATEGORIES.map((category) => {
-                  const isActive = activeCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      id={`filter-${category.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
-                      role="tab"
-                      type="button"
-                      aria-selected={isActive}
-                      onClick={() => handleCategoryChange(category)}
-                      className={`relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
-                        isActive
-                          ? "text-white"
-                          : "text-ink-secondary hover:text-ink"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="active-category-pill"
-                          transition={SPRING_SNAPPY}
-                          className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                        />
-                      )}
-                      <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <span>{copy.categories[category]}</span>
-                        <span
-                          className={`font-secondary text-[11px] leading-none tabular-nums ${
-                            isActive ? "opacity-85" : "text-ink-muted"
-                          }`}
-                        >
-                          {categoryCounts[category]}
-                        </span>
+          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-surface/92 p-1.5 backdrop-blur-sm sm:w-fit">
+            <SlidingPillTrack
+              activeKey={activeCategory}
+              layoutKey={locale}
+              role="tablist"
+              aria-label="Filter projects by category"
+              className="inline-flex w-max flex-nowrap items-center gap-1"
+            >
+              {PROJECT_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    id={`filter-${category.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    data-pill-active={isActive ? "true" : undefined}
+                    onClick={() => handleCategoryChange(category)}
+                    className={`relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
+                      isActive
+                        ? "text-white"
+                        : "text-ink-secondary hover:text-ink"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{copy.categories[category]}</span>
+                      <span
+                        className={`font-secondary text-[11px] leading-none tabular-nums ${
+                          isActive ? "opacity-85" : "text-ink-muted"
+                        }`}
+                      >
+                        {categoryCounts[category]}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </LayoutGroup>
+                    </span>
+                  </button>
+                );
+              })}
+            </SlidingPillTrack>
+          </div>
         </Reveal>
 
         {/* Responsive Grid: 1 col mobile, 2 cols tablet, 3 cols laptop/desktop */}
@@ -341,67 +335,63 @@ export function ProjectsSection() {
           </p>
 
           {totalPages > 1 && (
-            <LayoutGroup id="project-pagination">
-              <nav
-                id="projects-pagination"
-                aria-label="Projects pagination"
-                className="inline-flex items-center gap-1 rounded-full border editorial-hairline bg-surface/92 p-1.5 backdrop-blur-sm"
+            <nav
+              id="projects-pagination"
+              aria-label="Projects pagination"
+              className="inline-flex items-center gap-1 rounded-full border editorial-hairline bg-surface/92 p-1.5 backdrop-blur-sm"
+            >
+              <button
+                id="pagination-prev"
+                type="button"
+                disabled={safePage === 1}
+                onClick={() => handlePageChange(safePage - 1)}
+                aria-label={copy.prevPage}
+                className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
               >
-                <button
-                  id="pagination-prev"
-                  type="button"
-                  disabled={safePage === 1}
-                  onClick={() => handlePageChange(safePage - 1)}
-                  aria-label={copy.prevPage}
-                  className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                  <span className="hidden sm:inline">{copy.prevPage}</span>
-                </button>
+                <ChevronLeft className="h-4 w-4" />
+                <span className="hidden sm:inline">{copy.prevPage}</span>
+              </button>
 
-                <div className="flex items-center gap-1">
-                  {Array.from({ length: totalPages }, (_, index) => {
-                    const page = index + 1;
-                    const isActive = page === safePage;
-                    return (
-                      <button
-                        key={page}
-                        id={`pagination-page-${page}`}
-                        type="button"
-                        onClick={() => handlePageChange(page)}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-semibold leading-none tabular-nums transition-colors duration-200 cursor-pointer sm:h-9 sm:w-9 sm:text-sm ${
-                          isActive
-                            ? "text-white"
-                            : "text-ink-secondary hover:text-ink"
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="active-page-pill"
-                            transition={SPRING_SNAPPY}
-                            className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                          />
-                        )}
-                        <span className="relative z-10">{page}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+              <SlidingPillTrack
+                activeKey={safePage}
+                layoutKey={`${locale}-${totalPages}`}
+                className="flex items-center gap-1"
+              >
+                {Array.from({ length: totalPages }, (_, index) => {
+                  const page = index + 1;
+                  const isActive = page === safePage;
+                  return (
+                    <button
+                      key={page}
+                      id={`pagination-page-${page}`}
+                      type="button"
+                      onClick={() => handlePageChange(page)}
+                      aria-current={isActive ? "page" : undefined}
+                      data-pill-active={isActive ? "true" : undefined}
+                      className={`relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-semibold leading-none tabular-nums transition-colors duration-200 cursor-pointer sm:h-9 sm:w-9 sm:text-sm ${
+                        isActive
+                          ? "text-white"
+                          : "text-ink-secondary hover:text-ink"
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  );
+                })}
+              </SlidingPillTrack>
 
-                <button
-                  id="pagination-next"
-                  type="button"
-                  disabled={safePage === totalPages}
-                  onClick={() => handlePageChange(safePage + 1)}
-                  aria-label={copy.nextPage}
-                  className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
-                >
-                  <span className="hidden sm:inline">{copy.nextPage}</span>
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </nav>
-            </LayoutGroup>
+              <button
+                id="pagination-next"
+                type="button"
+                disabled={safePage === totalPages}
+                onClick={() => handlePageChange(safePage + 1)}
+                aria-label={copy.nextPage}
+                className="inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold leading-none text-ink-secondary transition-colors hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer sm:h-9 sm:text-sm"
+              >
+                <span className="hidden sm:inline">{copy.nextPage}</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </nav>
           )}
         </div>
       </div>

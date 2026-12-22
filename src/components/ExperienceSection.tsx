@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import {
   AnimatePresence,
-  LayoutGroup,
   motion,
   useScroll,
   useSpring,
@@ -27,7 +26,7 @@ import { useLanguage } from "@/components/LanguageProvider";
 import {
   EASE_EDITORIAL,
   Reveal,
-  SPRING_SNAPPY,
+  SlidingPillTrack,
 } from "@/components/MotionPrimitives";
 
 function CategoryIcon({ category }: { category: ExperienceItem["category"] }) {
@@ -50,6 +49,7 @@ export function ExperienceSection() {
   const [expandedId, setExpandedId] = useState<string | null>(
     EXPERIENCES[0]?.id ?? null
   );
+  const timelineLayoutDep = `${activeCategory}-${expandedId ?? "none"}`;
 
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -105,59 +105,53 @@ export function ExperienceSection() {
         </div>
 
         {/* Single-row sleek pill bar (horizontally scrollable on narrow mobile) */}
-        <LayoutGroup id="experience-filters">
-          <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
-            <div
-              role="tablist"
-              aria-label="Filter experience by category"
-              className="inline-flex w-max flex-nowrap items-center gap-1"
-            >
-              {EXPERIENCE_CATEGORIES.map((category) => {
-                const isActive = activeCategory === category;
-                return (
-                  <button
-                    key={category}
-                    id={`exp-filter-${category.toLowerCase()}`}
-                    role="tab"
-                    type="button"
-                    aria-selected={isActive}
-                    onClick={() => {
-                      setActiveCategory(category);
-                      const firstMatch =
-                        category === "All"
-                          ? EXPERIENCES[0]
-                          : EXPERIENCES.find((e) => e.category === category);
-                      if (firstMatch) setExpandedId(firstMatch.id);
-                    }}
-                    className={`relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
-                      isActive
-                        ? "text-white"
-                        : "text-ink-secondary hover:text-ink"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-exp-pill"
-                        transition={SPRING_SNAPPY}
-                        className="absolute inset-0 z-0 rounded-full bg-accent shadow-xs"
-                      />
-                    )}
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <span>{copy.categories[category]}</span>
-                      <span
-                        className={`font-secondary text-[11px] leading-none tabular-nums ${
-                          isActive ? "opacity-85" : "text-ink-muted"
-                        }`}
-                      >
-                        {counts[category]}
-                      </span>
+        <div className="w-full max-w-full overflow-x-auto no-scrollbar rounded-full border editorial-hairline bg-tinted p-1.5 sm:w-fit">
+          <SlidingPillTrack
+            activeKey={activeCategory}
+            layoutKey={locale}
+            role="tablist"
+            aria-label="Filter experience by category"
+            className="inline-flex w-max flex-nowrap items-center gap-1"
+          >
+            {EXPERIENCE_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  id={`exp-filter-${category.toLowerCase()}`}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  data-pill-active={isActive ? "true" : undefined}
+                  onClick={() => {
+                    setActiveCategory(category);
+                    const firstMatch =
+                      category === "All"
+                        ? EXPERIENCES[0]
+                        : EXPERIENCES.find((e) => e.category === category);
+                    if (firstMatch) setExpandedId(firstMatch.id);
+                  }}
+                  className={`relative z-10 inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs leading-none font-semibold transition-colors duration-200 cursor-pointer sm:px-4 sm:text-sm sm:leading-none ${
+                    isActive
+                      ? "text-white"
+                      : "text-ink-secondary hover:text-ink"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{copy.categories[category]}</span>
+                    <span
+                      className={`font-secondary text-[11px] leading-none tabular-nums ${
+                        isActive ? "opacity-85" : "text-ink-muted"
+                      }`}
+                    >
+                      {counts[category]}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </LayoutGroup>
+                  </span>
+                </button>
+              );
+            })}
+          </SlidingPillTrack>
+        </div>
       </Reveal>
 
       {/* Scroll-Drawn Animated Vertical Timeline */}
@@ -174,7 +168,11 @@ export function ExperienceSection() {
           className="absolute left-3.5 top-2 bottom-2 w-[2px] origin-top rounded-full bg-accent sm:left-5"
         />
 
-        <motion.div layout className="flex flex-col gap-5">
+        <motion.div
+          layout
+          layoutDependency={timelineLayoutDep}
+          className="flex flex-col gap-5"
+        >
           <AnimatePresence mode="popLayout" initial={false}>
             {filteredExperiences.map((item, idx) => {
               const isExpanded = expandedId === item.id;
@@ -182,6 +180,7 @@ export function ExperienceSection() {
                 <motion.article
                   key={item.id}
                   layout
+                  layoutDependency={timelineLayoutDep}
                   initial={{ opacity: 0, x: -16, y: 14 }}
                   animate={{ opacity: 1, x: 0, y: 0 }}
                   exit={{ opacity: 0, x: 16, scale: 0.98 }}
