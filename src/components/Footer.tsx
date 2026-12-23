@@ -7,7 +7,6 @@ import { useLanguage } from "@/components/LanguageProvider";
 export function Footer() {
   const { locale } = useLanguage();
   const navCopy = UI_COPY[locale].nav;
-  const footerCopy = UI_COPY[locale].footer;
 
   return (
     <footer className="w-full border-t editorial-hairline bg-canvas">
@@ -17,7 +16,7 @@ export function Footer() {
             {PROFILE.shortName}
           </p>
           <p className="mt-0.5 font-secondary text-xs text-ink-muted">
-            {PROFILE.name} &middot; {footerCopy.builtWith}
+            {PROFILE.name}
           </p>
         </div>
 
